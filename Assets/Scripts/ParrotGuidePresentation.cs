@@ -1,0 +1,56 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Shared readable captions and the camera-relative welcome fly-in.</summary>
+public class ParrotGuidePresentation : MonoBehaviour
+{
+    public BridgeEntranceSequence entrance;
+    public BridgeWeatherSequence weather;
+    public CanvasGroup card;
+    public Text caption, speaker;
+    public AudioClip firewoodPrompt;
+    public AudioClip woodCollectedPrompt;
+    public Image progress;
+    public Transform welcomeBird,leftWing,rightWing,beak;
+    Vector3 home;
+    Quaternion leftRest,rightRest,beakRest;
+    float visibility, lastSpeech=-100;
+    string retained="";
+    void Awake()
+    {
+        home=welcomeBird.localPosition; leftRest=leftWing.localRotation; rightRest=rightWing.localRotation;
+        if(beak) beakRest=beak.localRotation;
+        welcomeBird.gameObject.SetActive(false); card.alpha=0; card.blocksRaycasts=false;
+    }
+    void LateUpdate()
+    {
+        bool storm=weather && weather.flyingParrot.gameObject.activeSelf;
+        var source=storm?weather.flyingVoice:entrance.parrotVoice;
+        bool speaking=source && source.isPlaying;
+        if(speaking)
+        {
+            float fraction=source.clip ? Mathf.Clamp01(source.time/source.clip.length) : 0;
+            string[] phrases=storm ? new[]{"Oh no! It's about to rain.","Don't worry, it usually takes a few seconds."}
+                : woodCollectedPrompt && source.clip==woodCollectedPrompt ? new[]{"Bring them to the bonfire","and try to fire them."}
+                : firewoodPrompt && source.clip==firewoodPrompt ? new[]{"Don't worry about the fire.","Collect some wood and fire it back."}
+                : source.clip==entrance.questJumpPrompt ? new[]{"Press A on your right controller to jump.","You can jump over this log."}
+                : new[]{"Welcome to this public space!","Explore, and enjoy your stay in this magical campsite."};
+            float split=storm?0.4f:source.clip==entrance.questJumpPrompt?0.72f:0.38f;
+            retained=phrases[fraction<split?0:1];
+            lastSpeech=Time.time; progress.fillAmount=fraction;
+        }
+        bool visible=speaking || Time.time-lastSpeech<1.8f;
+        card.gameObject.SetActive(visible);
+        card.alpha=Mathf.MoveTowards(card.alpha,visible?1:0,Time.deltaTime*4);
+        caption.text=retained;
+        speaker.text=storm?"YOUR GUIDE  /  A PASSING SHOWER":woodCollectedPrompt && source.clip==woodCollectedPrompt?"SCENE 03  /  WOOD COLLECTED":firewoodPrompt && source.clip==firewoodPrompt?"SCENE 03  /  RESTORING THE CAMPFIRE":source.clip==entrance.questJumpPrompt?"YOUR GUIDE  /  JUMPING OVER LOGS":"YOUR GUIDE  /  WELCOME TO THE CAMPSITE";
+        bool showBird=!storm && (speaking || Time.time-lastSpeech<1.2f);
+        visibility=Mathf.MoveTowards(visibility,showBird?1:0,Time.deltaTime*1.3f);
+        welcomeBird.gameObject.SetActive(visibility>0);
+        welcomeBird.localPosition=home+Vector3.right*(1-Mathf.SmoothStep(0,1,visibility))*2.5f+Vector3.up*Mathf.Sin(Time.time*2)*0.015f;
+        float flap=Mathf.Sin(Time.time*16)*30;
+        leftWing.localRotation=leftRest*Quaternion.Euler(0,0,flap);
+        rightWing.localRotation=rightRest*Quaternion.Euler(0,0,-flap);
+        if(beak) beak.localRotation=beakRest*Quaternion.Euler(speaking?(Mathf.Sin(Time.time*22)+1)*10:0,0,0);
+    }
+}
