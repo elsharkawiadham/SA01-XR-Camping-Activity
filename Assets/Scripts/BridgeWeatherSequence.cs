@@ -48,6 +48,7 @@ public class BridgeWeatherSequence : MonoBehaviour
         flyingVoice.loop=false;
         flyingVoice.Stop();
         cloudHome = cloudField.position;
+        ParrotGuidePresentation.FrameBird(flyingParrot,entrance.player.Camera.transform);
         birdHome = flyingParrot.localPosition;
         leftRest = leftWing.localRotation; rightRest = rightWing.localRotation;
         cloudField.gameObject.SetActive(false);
@@ -187,3 +188,4 @@ public class BridgeWeatherSequence : MonoBehaviour
     }
     void OnDestroy() { RestoreSky(); }
 }
+

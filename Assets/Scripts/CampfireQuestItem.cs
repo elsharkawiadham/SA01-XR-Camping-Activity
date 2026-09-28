@@ -11,6 +11,10 @@ public class CampfireQuestItem : MonoBehaviour
     public int index;
     XRSimpleInteractable interaction;
     void Awake() { interaction=GetComponent<XRSimpleInteractable>(); interaction.selectEntered.AddListener(Selected); }
-    void Selected(SelectEnterEventArgs args) { quest.Request(this); }
+    void Selected(SelectEnterEventArgs args)
+    {
+        if(args.interactorObject==null) quest.Request(this);
+        else quest.Request(this,quest.SelectingLeft(args.interactorObject.transform));
+    }
     void OnDestroy() { if(interaction) interaction.selectEntered.RemoveListener(Selected); }
 }

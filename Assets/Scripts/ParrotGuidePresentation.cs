@@ -18,9 +18,29 @@ public class ParrotGuidePresentation : MonoBehaviour
     string retained="";
     void Awake()
     {
+        FrameBird(welcomeBird,entrance.player.Camera.transform);
+        if(entrance.parrotVoice && entrance.parrotVoice.transform!=entrance.player.Camera.transform) entrance.parrotVoice.transform.position=entrance.player.Camera.transform.TransformPoint(GuideViewPosition);
         home=welcomeBird.localPosition; leftRest=leftWing.localRotation; rightRest=rightWing.localRotation;
         if(beak) beakRest=beak.localRotation;
         welcomeBird.gameObject.SetActive(false); card.alpha=0; card.blocksRaycasts=false;
+    }
+    // Use the visible model's center, since the imported bird pivot is off-center.
+    public static readonly Vector3 GuideViewPosition=new Vector3(.12f,.10f,2.8f);
+    public static void FrameBird(Transform bird,Transform camera)
+    {
+        var renderers=bird.GetComponentsInChildren<Renderer>(true);
+        if(renderers.Length==0) return;
+        Bounds bounds=new Bounds(); bool first=true;
+        foreach(var renderer in renderers)
+        {
+            var local=renderer.localBounds;
+            for(int x=-1;x<=1;x+=2) for(int y=-1;y<=1;y+=2) for(int z=-1;z<=1;z+=2)
+            {
+                var point=renderer.transform.TransformPoint(local.center+Vector3.Scale(local.extents,new Vector3(x,y,z)));
+                if(first) {bounds=new Bounds(point,Vector3.zero);first=false;} else bounds.Encapsulate(point);
+            }
+        }
+        bird.position+=camera.TransformPoint(GuideViewPosition)-bounds.center;
     }
     void LateUpdate()
     {
@@ -54,3 +74,4 @@ public class ParrotGuidePresentation : MonoBehaviour
         if(beak) beak.localRotation=beakRest*Quaternion.Euler(speaking?(Mathf.Sin(Time.time*22)+1)*10:0,0,0);
     }
 }
+

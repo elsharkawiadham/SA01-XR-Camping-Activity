@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.XR;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+// Quest pickups use the selecting hand, a palm grip pose, and physical release.
+[DefaultExecutionOrder(200)]
 public class CampfireWoodQuest : MonoBehaviour
 {
     public enum Stage { Waiting, CollectWood, BringWood, FindTool, LightFire, Complete }
@@ -19,11 +20,44 @@ public class CampfireWoodQuest : MonoBehaviour
     public int CollectedCount {get;private set;}
     public bool HasTool {get;private set;}
     public int CollectionSpeechCount {get;private set;}
-    bool[] picked=new bool[3];
+    public int DepositedCount {get;private set;}
+    bool[] picked, deposited;
     bool speechPending,triggerWasPressed;
-    readonly Queue<CampfireQuestItem> pending=new Queue<CampfireQuestItem>();
-    void Awake() { hud.SetActive(false); backpackContents.SetActive(false); }
-    public void Request(CampfireQuestItem item) { if(item) pending.Enqueue(item); }
+    readonly CampfireQuestItem[] held=new CampfireQuestItem[2];
+    readonly Vector3[] previousPosition=new Vector3[2], velocity=new Vector3[2];
+    readonly float[] releaseAfter=new float[2];
+    readonly Queue<(CampfireQuestItem item,bool left)> pending=new Queue<(CampfireQuestItem,bool)>();
+    void Awake()
+    {
+        picked=new bool[wood.Length]; deposited=new bool[wood.Length];
+        hud.SetActive(false); backpackContents.SetActive(false);
+        for(int i=0;i<2;i++) previousPosition[i]=Hand(i).position;
+        foreach(var piece in wood) PrepareBody(piece);
+        PrepareBody(tool);
+    }
+    void PrepareBody(Transform item)
+    {
+        var body=item.GetComponent<Rigidbody>();
+        if(!body) body=item.gameObject.AddComponent<Rigidbody>();
+        body.isKinematic=true; body.useGravity=true;
+        body.interpolation=RigidbodyInterpolation.Interpolate;
+        body.mass=item==tool?.15f:.6f;
+        // Dropped items collide with the environment, not the player's locomotion capsule.
+        foreach(var c in item.GetComponentsInChildren<Collider>())
+            foreach(var playerCollider in intro.entrance.player.GetComponentsInChildren<Collider>(true))
+                Physics.IgnoreCollision(c,playerCollider);
+    }
+    Transform Hand(int slot)=>slot==0?leftHand:rightHand;
+    public bool IsHolding(bool left)=>held[left?0:1];
+    public float GripCurl(bool left)=>held[left?0:1] ? (held[left?0:1].kind==CampfireQuestItem.Kind.Wood?.55f:.85f) : 0;
+    public bool IsHeld(CampfireQuestItem item)=>held[0]==item || held[1]==item;
+    public bool SelectingLeft(Transform interactor)
+    {
+        var pose=leftHand.GetComponent<ControllerHandVisual>();
+        return interactor && pose && (interactor==pose.controller || interactor.IsChildOf(pose.controller));
+    }
+    public void Request(CampfireQuestItem item) { Request(item,item && item.kind==CampfireQuestItem.Kind.Wood); }
+    public void Request(CampfireQuestItem item,bool left) { if(item) pending.Enqueue((item,left)); }
     void Update()
     {
         if(CurrentStage==Stage.Waiting && intro.HasStarted) { CurrentStage=Stage.CollectWood; hud.SetActive(true); }
@@ -32,58 +66,114 @@ public class CampfireWoodQuest : MonoBehaviour
             speechPending=false; CollectionSpeechCount++;
             intro.entrance.parrotVoice.clip=collectedSpeech; intro.entrance.parrotVoice.Play();
         }
-        // Mouse fallback uses the same proximity-checked actions; no desktop hints are displayed.
-        if(!CampsiteXRInput.Tracked && Mouse.current!=null && Mouse.current.leftButton.wasPressedThisFrame)
+        if(CampsiteXRInput.Tracked)
+            for(int i=0;i<2;i++) if(held[i] && Time.unscaledTime>=releaseAfter[i]) UpdateGrip(i==0,CampsiteXRInput.Grip(i==0));
+        if(!CampsiteXRInput.Tracked)
         {
-            var ray=intro.entrance.player.Camera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            if(Physics.Raycast(ray,out var hit,3,~0,QueryTriggerInteraction.Ignore))
-            { var item=hit.collider.GetComponentInParent<CampfireQuestItem>(); if(item) Request(item); }
+            if(Keyboard.current!=null && Keyboard.current.gKey.wasPressedThisFrame) { ReleaseHeld(true); ReleaseHeld(false); }
+            if(Mouse.current!=null && Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                var ray=intro.entrance.player.Camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+                if(Physics.Raycast(ray,out var hit,3,~0,QueryTriggerInteraction.Ignore))
+                { var item=hit.collider.GetComponentInParent<CampfireQuestItem>(); if(item) Request(item); }
+            }
         }
-        bool pressed=CampsiteXRInput.Value(false,"trigger")>.5f;
+        bool toolLeft=held[0] && held[0].transform==tool;
+        bool pressed=CampsiteXRInput.Value(toolLeft,"trigger")>.5f;
         if(pressed && !triggerWasPressed) TryIgnite(); triggerWasPressed=pressed;
         RefreshHud();
     }
-    void LateUpdate() { while(pending.Count>0) Interact(pending.Dequeue()); }
-    public bool Interact(CampfireQuestItem item)
+    void LateUpdate()
     {
-        if(!item || CurrentStage==Stage.Waiting || CurrentStage==Stage.Complete) return false;
+        for(int i=0;i<2;i++)
+        {
+            if(Time.unscaledDeltaTime>0) velocity[i]=Vector3.Lerp(velocity[i],Vector3.ClampMagnitude((Hand(i).position-previousPosition[i])/Time.unscaledDeltaTime,5),.5f);
+            previousPosition[i]=Hand(i).position;
+        }
+        while(pending.Count>0) { var request=pending.Dequeue(); Interact(request.item,request.left); }
+    }
+    public void UpdateGrip(bool left,float grip) { if(grip<.25f) ReleaseHeld(left); }
+    public bool Interact(CampfireQuestItem item)=>Interact(item,item && item.kind==CampfireQuestItem.Kind.Wood);
+    public bool Interact(CampfireQuestItem item,bool left)
+    {
+        if(!item || CurrentStage==Stage.Waiting || IsHeld(item)) return false;
         if(Vector3.Distance(intro.entrance.player.Camera.transform.position,item.transform.position)>3) return false;
         if(item.kind==CampfireQuestItem.Kind.Wood)
         {
-            int i=item.index; if(CurrentStage!=Stage.CollectWood || i<0 || i>=3 || picked[i]) return false;
-            picked[i]=true; DisablePickup(item); var piece=wood[i]; piece.SetParent(stack,true);
-            piece.localPosition=new Vector3(0,0.075f*CollectedCount,0); piece.localRotation=Quaternion.Euler(0,CollectedCount%2==0?0:10,0);
-            CollectedCount++;
-            if(CollectedCount==3) { CurrentStage=Stage.BringWood; speechPending=true; }
+            int i=item.index;
+            if((CurrentStage!=Stage.CollectWood && CurrentStage!=Stage.BringWood) || i<0 || i>=wood.Length || deposited[i] || held[left?0:1]) return false;
+            Hold(item,left);
+            if(!picked[i]) { picked[i]=true; CollectedCount++; if(CollectedCount==wood.Length) { CurrentStage=Stage.BringWood; speechPending=true; } }
         }
-        else if(item.kind==CampfireQuestItem.Kind.Bonfire && CurrentStage==Stage.BringWood)
+        else if(item.kind==CampfireQuestItem.Kind.Bonfire && (CurrentStage==Stage.CollectWood || CurrentStage==Stage.BringWood))
         {
-            for(int i=0;i<3;i++) { wood[i].SetParent(fire,true); wood[i].position=fire.position+new Vector3((i-1)*0.08f,0.15f+i*0.045f,0); }
-            CurrentStage=Stage.FindTool;
+            bool placed=false;
+            for(int i=0;i<2;i++) if(held[i] && held[i].kind==CampfireQuestItem.Kind.Wood) { Deposit(i); placed=true; }
+            if(!placed) return false;
         }
         else if(item.kind==CampfireQuestItem.Kind.Backpack && CurrentStage==Stage.FindTool)
         {
-            var bag=backpack.GetComponent<ShoulderBackpack>();
-            if(bag && !bag.Dropped) return false;
+            var bag=backpack.GetComponent<ShoulderBackpack>(); if(bag && !bag.Dropped) return false;
             backpackContents.SetActive(true);
         }
-        else if(item.kind==CampfireQuestItem.Kind.Lighter && CurrentStage==Stage.FindTool && backpackContents.activeSelf)
+        else if(item.kind==CampfireQuestItem.Kind.Lighter && (CurrentStage==Stage.FindTool || CurrentStage==Stage.LightFire || CurrentStage==Stage.Complete) && backpackContents.activeSelf)
         {
-            DisablePickup(item); HasTool=true; tool.SetParent(rightHand,true); tool.localPosition=new Vector3(0,0.035f,0.07f); tool.localRotation=Quaternion.identity;
-            CurrentStage=Stage.LightFire;
+            if(held[left?0:1]) return false;
+            Hold(item,left); HasTool=true;
+            if(CurrentStage!=Stage.Complete) CurrentStage=Stage.LightFire;
         }
         else if(item.kind==CampfireQuestItem.Kind.Bonfire && CurrentStage==Stage.LightFire)
         {
-            // Desktop clicks stand in for holding the lighter next to the fire. XR uses the trigger near the fire.
-            if(CampsiteXRInput.Tracked) return false;
+            if(CampsiteXRInput.Tracked || !HasTool) return false;
             return Ignite();
         }
         else return false;
         RefreshHud(); return true;
     }
+    void Hold(CampfireQuestItem item,bool left)
+    {
+        int slot=left?0:1; held[slot]=item; releaseAfter[slot]=Time.unscaledTime+.15f;
+        SetPickupPhysics(item,false);
+        item.transform.SetParent(Hand(slot),true);
+        // The hand model's palm is ~3.2 cm behind the controller origin;
+        // negative Y is the finger/palm side, positive Y is the back of the hand.
+        item.transform.localPosition=item.kind==CampfireQuestItem.Kind.Wood ? new Vector3(0,-.033f,-.018f) : new Vector3(0,-.026f,-.018f);
+        item.transform.localRotation=item.kind==CampfireQuestItem.Kind.Wood ? Quaternion.identity : Quaternion.Euler(0,0,left?-90:90);
+    }
+    public bool ReleaseHeld(bool left)
+    {
+        int slot=left?0:1; var item=held[slot]; if(!item) return false;
+        if(item.kind==CampfireQuestItem.Kind.Wood && Vector3.Distance(item.transform.position,fire.position+Vector3.up*.25f)<.5f)
+        { Deposit(slot); RefreshHud(); return true; }
+        held[slot]=null; item.transform.SetParent(null,true);
+        SetPickupPhysics(item,true);
+        item.GetComponent<Rigidbody>().linearVelocity=velocity[slot];
+        if(item.transform==tool) HasTool=false;
+        RefreshHud(); return true;
+    }
+    void Deposit(int slot)
+    {
+        var item=held[slot]; held[slot]=null;
+        deposited[item.index]=true;
+        item.transform.SetParent(fire,true);
+        item.transform.position=fire.position+new Vector3((DepositedCount-1)*.08f,.15f+DepositedCount*.045f,0);
+        item.transform.rotation=Quaternion.Euler(0,DepositedCount%2==0?0:10,0);
+        SetPickupPhysics(item,false);
+        DepositedCount++;
+        if(DepositedCount==wood.Length) CurrentStage=Stage.FindTool;
+    }
+    static void SetPickupPhysics(CampfireQuestItem item,bool dropped)
+    {
+        item.GetComponent<XRSimpleInteractable>().enabled=dropped;
+        foreach(var c in item.GetComponentsInChildren<Collider>()) c.enabled=dropped;
+        var body=item.GetComponent<Rigidbody>();
+        if(!body.isKinematic) { body.linearVelocity=Vector3.zero; body.angularVelocity=Vector3.zero; }
+        body.isKinematic=!dropped; body.detectCollisions=dropped; body.useGravity=true;
+        body.collisionDetectionMode=dropped?CollisionDetectionMode.ContinuousDynamic:CollisionDetectionMode.Discrete;
+    }
     public bool TryIgnite()
     {
-        if(!HasTool || CurrentStage!=Stage.LightFire || Vector3.Distance(tool.position,fire.position+Vector3.up*0.25f)>0.75f) return false;
+        if(!HasTool || CurrentStage!=Stage.LightFire || Vector3.Distance(tool.position,fire.position+Vector3.up*.25f)>.75f) return false;
         return Ignite();
     }
     bool Ignite()
@@ -93,21 +183,14 @@ public class CampfireWoodQuest : MonoBehaviour
         foreach(var a in intro.weather.bonfireAudio) a.Play();
         CurrentStage=Stage.Complete; RefreshHud(); return true;
     }
-    static void DisablePickup(CampfireQuestItem item)
-    {
-        item.GetComponent<XRSimpleInteractable>().enabled=false;
-        foreach(var c in item.GetComponentsInChildren<Collider>()) c.enabled=false;
-        var body=item.GetComponent<Rigidbody>(); if(body) { body.isKinematic=true; body.detectCollisions=false; }
-    }
     void RefreshHud()
     {
-        counter.text=CurrentStage==Stage.Complete?"CAMPFIRE RESTORED":$"WOOD  •  {3-CollectedCount} LEFT";
+        counter.text=CurrentStage==Stage.Complete?"CAMPFIRE RESTORED":$"WOOD AT FIRE  •  {DepositedCount}/{wood.Length}";
         instruction.text=CurrentStage switch
         {
-            Stage.CollectWood=>"Pick up 3 marked pieces\nPoint or reach, then squeeze grip",
-            Stage.BringWood=>"Return to the bonfire\nSelect it to place your wood",
-            Stage.FindTool=>backpackContents.activeSelf?"Take the lighter from the backpack":(backpack.GetComponent<ShoulderBackpack>() is ShoulderBackpack bag && !bag.Dropped?"Grip near your right shoulder\nto drop your backpack":"Open the backpack on the ground"),
-            Stage.LightFire=>"Hold the lighter near the wood\nand press the right trigger",
+            Stage.CollectWood or Stage.BringWood=>"Hold grip to carry • Release to drop\nBring each piece to the bonfire",
+            Stage.FindTool=>backpackContents.activeSelf?"Hold grip to take the lighter":(backpack.GetComponent<ShoulderBackpack>() is ShoulderBackpack bag && !bag.Dropped?"Grip near your right shoulder\nto drop your backpack":"Open the backpack on the ground"),
+            Stage.LightFire=>HasTool?"Hold the lighter near the wood\nPress that hand's trigger to light":"Pick up the dropped lighter\nHold grip to carry it",
             Stage.Complete=>"Well done! Enjoy the warm fire.",
             _=>""
         };
