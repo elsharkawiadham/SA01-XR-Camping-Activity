@@ -16,6 +16,9 @@ public class ParrotGuidePresentation : MonoBehaviour
     Quaternion leftRest,rightRest,beakRest;
     float visibility, lastSpeech=-100;
     string retained="";
+    float backpackHintUntil;
+    public void ShowBackpackHint() { backpackHintUntil=Time.time+10f; }
+    public void HideBackpackHint() { backpackHintUntil=0; }
     void Awake()
     {
         FrameBird(welcomeBird,entrance.player.Camera.transform);
@@ -59,12 +62,19 @@ public class ParrotGuidePresentation : MonoBehaviour
             retained=phrases[fraction<split?0:1];
             lastSpeech=Time.time; progress.fillAmount=fraction;
         }
-        bool visible=speaking || Time.time-lastSpeech<1.8f;
+        bool backpackHint=Time.time<backpackHintUntil && !storm && !speaking;
+        bool visible=backpackHint || speaking || Time.time-lastSpeech<1.8f;
         card.gameObject.SetActive(visible);
         card.alpha=Mathf.MoveTowards(card.alpha,visible?1:0,Time.deltaTime*4);
         caption.text=retained;
+        if(backpackHint)
+        {
+            caption.text="Open your backpack on the ground and take the lighter.\nHold grip to carry it; release grip to put it down.";
+            progress.fillAmount=1;
+        }
         speaker.text=storm?"YOUR GUIDE  /  A PASSING SHOWER":woodCollectedPrompt && source.clip==woodCollectedPrompt?"SCENE 03  /  WOOD COLLECTED":firewoodPrompt && source.clip==firewoodPrompt?"SCENE 03  /  RESTORING THE CAMPFIRE":source.clip==entrance.questJumpPrompt?"YOUR GUIDE  /  JUMPING OVER LOGS":"YOUR GUIDE  /  WELCOME TO THE CAMPSITE";
-        bool showBird=!storm && (speaking || Time.time-lastSpeech<1.2f);
+        if(backpackHint) speaker.text="YOUR GUIDE  /  FIND THE LIGHTER";
+        bool showBird=!storm && (backpackHint || speaking || Time.time-lastSpeech<1.2f);
         visibility=Mathf.MoveTowards(visibility,showBird?1:0,Time.deltaTime*1.3f);
         welcomeBird.gameObject.SetActive(visibility>0);
         welcomeBird.localPosition=home+Vector3.right*(1-Mathf.SmoothStep(0,1,visibility))*2.5f+Vector3.up*Mathf.Sin(Time.time*2)*0.015f;
@@ -74,4 +84,3 @@ public class ParrotGuidePresentation : MonoBehaviour
         if(beak) beak.localRotation=beakRest*Quaternion.Euler(speaking?(Mathf.Sin(Time.time*22)+1)*10:0,0,0);
     }
 }
-

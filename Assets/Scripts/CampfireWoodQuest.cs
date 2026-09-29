@@ -23,6 +23,9 @@ public class CampfireWoodQuest : MonoBehaviour
     public int DepositedCount {get;private set;}
     bool[] picked, deposited;
     bool speechPending,triggerWasPressed;
+    float backpackHintAt=float.PositiveInfinity;
+    bool backpackHintShown;
+    ParrotGuidePresentation guide;
     readonly CampfireQuestItem[] held=new CampfireQuestItem[2];
     readonly Vector3[] previousPosition=new Vector3[2], velocity=new Vector3[2];
     readonly float[] releaseAfter=new float[2];
@@ -34,6 +37,7 @@ public class CampfireWoodQuest : MonoBehaviour
         for(int i=0;i<2;i++) previousPosition[i]=Hand(i).position;
         foreach(var piece in wood) PrepareBody(piece);
         PrepareBody(tool);
+        guide=FindAnyObjectByType<ParrotGuidePresentation>();
     }
     void PrepareBody(Transform item)
     {
@@ -61,6 +65,11 @@ public class CampfireWoodQuest : MonoBehaviour
     void Update()
     {
         if(CurrentStage==Stage.Waiting && intro.HasStarted) { CurrentStage=Stage.CollectWood; hud.SetActive(true); }
+        if(CurrentStage==Stage.FindTool && !backpackContents.activeSelf && !backpackHintShown && Time.time>=backpackHintAt
+            && !intro.entrance.parrotVoice.isPlaying && !intro.weather.flyingParrot.gameObject.activeSelf && guide)
+        {
+            guide.ShowBackpackHint(); backpackHintShown=true;
+        }
         if(speechPending && !intro.entrance.parrotVoice.isPlaying)
         {
             speechPending=false; CollectionSpeechCount++;
@@ -103,6 +112,8 @@ public class CampfireWoodQuest : MonoBehaviour
             int i=item.index;
             if((CurrentStage!=Stage.CollectWood && CurrentStage!=Stage.BringWood) || i<0 || i>=wood.Length || deposited[i] || held[left?0:1]) return false;
             Hold(item,left);
+            var bag=backpack.GetComponent<ShoulderBackpack>();
+            if(bag) bag.Drop();
             if(!picked[i]) { picked[i]=true; CollectedCount++; if(CollectedCount==wood.Length) { CurrentStage=Stage.BringWood; speechPending=true; } }
         }
         else if(item.kind==CampfireQuestItem.Kind.Bonfire && (CurrentStage==Stage.CollectWood || CurrentStage==Stage.BringWood))
@@ -115,6 +126,8 @@ public class CampfireWoodQuest : MonoBehaviour
         {
             var bag=backpack.GetComponent<ShoulderBackpack>(); if(bag && !bag.Dropped) return false;
             backpackContents.SetActive(true);
+            backpackHintAt=float.PositiveInfinity;
+            if(guide) guide.HideBackpackHint();
         }
         else if(item.kind==CampfireQuestItem.Kind.Lighter && (CurrentStage==Stage.FindTool || CurrentStage==Stage.LightFire || CurrentStage==Stage.Complete) && backpackContents.activeSelf)
         {
@@ -160,7 +173,11 @@ public class CampfireWoodQuest : MonoBehaviour
         item.transform.rotation=Quaternion.Euler(0,DepositedCount%2==0?0:10,0);
         SetPickupPhysics(item,false);
         DepositedCount++;
-        if(DepositedCount==wood.Length) CurrentStage=Stage.FindTool;
+        if(DepositedCount==wood.Length)
+        {
+            CurrentStage=Stage.FindTool;
+            backpackHintAt=Time.time+30f;
+        }
     }
     static void SetPickupPhysics(CampfireQuestItem item,bool dropped)
     {

@@ -1,5 +1,18 @@
 # Testing on Quest 3 from this Mac
 
+## Backpack and lighter regression checks (Windows Quest Link)
+
+With the Windows project running through Quest Link:
+
+1. Pick up the first wood piece. The backpack should drop once and settle on the ground without a shoulder gesture.
+2. Place all three pieces in the bonfire. Confirm no lighter reminder appears before the third piece or during the following 30 seconds.
+3. Leave the backpack untouched. After 30 seconds the parrot should appear with a caption explaining how to open the backpack and take the lighter. Existing speech finishes before the reminder appears. The caption lasts 10 seconds and appears only once.
+4. Repeat the sequence and open the backpack before the timeout. The reminder should not appear. Opening while the reminder is visible should dismiss it.
+5. Take the lighter with each hand in turn. Release grip away from the fire: it should fall, collide with the ground, and remain available to pick up again. Trigger while it is dropped must not ignite the fire.
+6. Pick it up again, hold it near the wood, and press that hand's trigger to light the fire. Confirm it can still be released afterward.
+
+The automated scene check is available at **Tools > Nature Project > Test Backpack Hint And Lighter Release**. It checks the timer, cancellation, and both-hand release logic; physical controller and headset validation still requires Windows Quest Link. The new reminder is captioned, with no recorded voice clip.
+
 The scene is not yet hardware-verified. Unity Play mode on macOS cannot use Quest Link. Test real head tracking and Touch controllers by installing an Android build on the headset.
 
 ## One-time setup
