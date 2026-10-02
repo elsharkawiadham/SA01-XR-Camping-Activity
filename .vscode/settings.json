@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "SA01---Individual-Assignment-main.slnx"
+    "dotnet.defaultSolution": "SA01-XR-Individual-Assignment.slnx"
 }
