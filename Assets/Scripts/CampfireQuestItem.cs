@@ -5,7 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(XRSimpleInteractable))]
 public class CampfireQuestItem : MonoBehaviour
 {
-    public enum Kind { Wood, Backpack, Lighter, Bonfire }
+    public enum Kind { Wood, Backpack, Lighter, Bonfire, Axe, FuelWood, Tent, Lantern, ChopTarget }
     public Kind kind;
     public CampfireWoodQuest quest;
     public int index;

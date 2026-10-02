@@ -58,6 +58,16 @@ Unity's [Build Profiles guide](https://docs.unity.com/en-us/engine/6000.0/manual
 4. Pick up wood; your backpack drops to the ground. Bring all **three** pieces to the fire and release them near it to place them.
 5. Open the backpack and take the lighter. If you leave it unopened for **30 seconds after placing the third piece**, the parrot appears with a text reminder. Opening the backpack cancels/dismisses it.
 6. Hold the lighter near the wood and press that hand's trigger to restore the fire. You can release the lighter and pick it up again.
+7. Grip the axe beside the stump. Swing the axe head into the stump three times to produce another piece of firewood. For an alternative to swinging, select the stump while holding the axe head close to it. Lift the axe away between swings. The HUD shows cut progress.
+8. Release wood within about **1.25 metres horizontally** of the bonfire to snap it into the fire. Extra chopped wood replenishes fuel after the initial fire is lit. A full fire will leave additional wood available instead of consuming it.
+9. **Six minutes after the first ignition**, sunset begins and fades to darkness over **40 seconds**. The parrot delivers the night warning. There are no approaching animals implemented yet; this version uses the warning as atmosphere.
+10. During sunset/night, fuel drains each second: the initial supply lasts three minutes, each extra log adds one minute, and capacity is four minutes. Flame size, light, and audio fade as fuel falls. If it goes out, add wood and use the lighter again. Relighting does not restart the sunset timer.
+
+**Tent:** select the fabric or the small door handle to open/close it at any stage. Enter through the open front, beside the centre pole; crouch under the sloping roof if necessary. The handle works from inside too.
+
+**Lanterns:** select a lantern to toggle its light. Both start off. At full darkness the environmental lights fade out, leaving the bonfire and any lanterns you have switched on.
+
+The night warning currently uses synthesized speech, which may sound different from the earlier parrot recordings. The axe, lighter, and chopped wood return to their starting area if they fall below the terrain or are thrown far outside the campsite. Up to eight loose chopped pieces are allowed at once.
 
 | Control | Action |
 | --- | --- |
@@ -67,6 +77,9 @@ Unity's [Build Profiles guide](https://docs.unity.com/en-us/engine/6000.0/manual
 | Right controller A | Jump |
 | Trigger | Select signs/buttons; ignite when holding the lighter near the wood |
 | Hold grip / release grip | Carry / drop wood or lighter |
+| Grip the axe, swing into stump (or select nearby stump) | Chop extra fuel, three cuts per piece |
+| Select tent / door handle | Open or close the tent anytime |
+| Select lantern | Toggle its light |
 
 Use the in-game **Controls** panel for locomotion help. The lighter reminder is captioned, not a new voice recording.
 
@@ -92,6 +105,8 @@ Build output is ignored by Git. Commit source changes normally; distribute execu
 
 ## Validation status
 
-The backpack/hint/lighter logic previously passed an automated Unity scene check on macOS. This does **not** establish Windows build compatibility, headset performance, comfort, or physical controller behavior. A Windows executable and hardware verification remain required before calling a release tested.
+The backpack/hint/lighter regression and survival logic checks pass in Unity on macOS. Survival checks cover the wider wood drop zone, tent and lantern toggles, three-cut fuel production, refuelling limits, the six-minute timer boundary, extinguishing, and relighting. Rendered previews were checked for the open tent and nighttime fire/lantern lighting. The timer test advances the internal clock; it does not replace a full-length playthrough.
+
+These checks do **not** establish Windows build compatibility, headset performance, comfort, or physical controller behavior. Retest the updated scene on Windows Quest Link, especially axe swings, entering/leaving the tent, controller selection, and night visibility, then rebuild the executable before publishing a tested release.
 
 See [QUEST_TESTING.md](QUEST_TESTING.md) for the interaction checklist and [MAC_SIMULATION.md](MAC_SIMULATION.md) for development preview notes.

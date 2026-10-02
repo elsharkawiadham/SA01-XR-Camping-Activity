@@ -15,13 +15,22 @@ Left stick: walk. Right stick left/right: turn. Right stick forward: aim telepor
 then release. Right A: jump. Trigger: select signs/buttons.
 Hold grip to carry wood or the lighter; release grip to drop it.
 With the lighter held near the bonfire wood, press that hand's trigger to ignite.
+Grip the axe beside the stump; swing into the stump three times for extra wood.
+Alternatively select the stump while holding the axe head close to it.
+Select the tent fabric or door handle to open/close; crouch to enter beside the
+centre pole. Select a lantern to toggle its light. Both lanterns start off.
 
 THE GAME
 Explore the campsite, cross the bridge, and follow the parrot's instructions.
 After the rain puts out the fire, collect and place three wood pieces at the
 bonfire. The backpack drops when you pick up wood. Open it and take the lighter.
 If you leave it unopened for 30 seconds after placing all three pieces, the
-parrot gives a text reminder. Relight the fire to complete the activity.
+parrot gives a text reminder. Six minutes after lighting the fire, sunset starts.
+It takes 40 seconds to become dark. Keep adding chopped wood: initial night fuel
+lasts three minutes, each log adds one minute, with a four-minute capacity.
+Release wood near the fire and it snaps in. If the fire goes out, add wood then
+use the lighter again. The animal warning is atmospheric; no animals approach
+in this version. The new night warning uses synthesized speech.
 
 EXIT: Alt+F4 in the PC game window. To restart, close and reopen Campsite.exe.
 

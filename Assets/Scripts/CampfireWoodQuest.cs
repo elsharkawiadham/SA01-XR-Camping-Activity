@@ -21,6 +21,9 @@ public class CampfireWoodQuest : MonoBehaviour
     public bool HasTool {get;private set;}
     public int CollectionSpeechCount {get;private set;}
     public int DepositedCount {get;private set;}
+    public CampsiteSurvival survival;
+    public float placementRadius=1.25f;
+    public float placementHeight=1.5f;
     bool[] picked, deposited;
     bool speechPending,triggerWasPressed;
     float backpackHintAt=float.PositiveInfinity;
@@ -39,7 +42,7 @@ public class CampfireWoodQuest : MonoBehaviour
         PrepareBody(tool);
         guide=FindAnyObjectByType<ParrotGuidePresentation>();
     }
-    void PrepareBody(Transform item)
+    public void PrepareBody(Transform item)
     {
         var body=item.GetComponent<Rigidbody>();
         if(!body) body=item.gameObject.AddComponent<Rigidbody>();
@@ -105,8 +108,19 @@ public class CampfireWoodQuest : MonoBehaviour
     public bool Interact(CampfireQuestItem item)=>Interact(item,item && item.kind==CampfireQuestItem.Kind.Wood);
     public bool Interact(CampfireQuestItem item,bool left)
     {
-        if(!item || CurrentStage==Stage.Waiting || IsHeld(item)) return false;
-        if(Vector3.Distance(intro.entrance.player.Camera.transform.position,item.transform.position)>3) return false;
+        if(!item || IsHeld(item)) return false;
+        var head=intro.entrance.player.Camera.transform.position;
+        float distance=Vector3.Distance(head,item.transform.position);
+        if(item.kind==CampfireQuestItem.Kind.Tent || item.kind==CampfireQuestItem.Kind.Lantern || item.kind==CampfireQuestItem.Kind.ChopTarget)
+            foreach(var c in item.GetComponentsInChildren<Collider>()) if(c.enabled) distance=Mathf.Min(distance,Vector3.Distance(head,c.bounds.ClosestPoint(head)));
+        if(distance>3) return false;
+        if(survival && survival.Interact(item)) return true;
+        if(item.kind==CampfireQuestItem.Kind.Axe || item.kind==CampfireQuestItem.Kind.FuelWood)
+        {
+            if(held[left?0:1]) return false;
+            Hold(item,left); return true;
+        }
+        if(CurrentStage==Stage.Waiting) return false;
         if(item.kind==CampfireQuestItem.Kind.Wood)
         {
             int i=item.index;
@@ -152,17 +166,29 @@ public class CampfireWoodQuest : MonoBehaviour
         // negative Y is the finger/palm side, positive Y is the back of the hand.
         item.transform.localPosition=item.kind==CampfireQuestItem.Kind.Wood ? new Vector3(0,-.033f,-.018f) : new Vector3(0,-.026f,-.018f);
         item.transform.localRotation=item.kind==CampfireQuestItem.Kind.Wood ? Quaternion.identity : Quaternion.Euler(0,0,left?-90:90);
+        if(item.kind==CampfireQuestItem.Kind.FuelWood) item.transform.localRotation=Quaternion.identity;
+        if(item.kind==CampfireQuestItem.Kind.Axe) item.transform.localRotation=Quaternion.Euler(0,0,left?-20:20);
     }
     public bool ReleaseHeld(bool left)
     {
         int slot=left?0:1; var item=held[slot]; if(!item) return false;
-        if(item.kind==CampfireQuestItem.Kind.Wood && Vector3.Distance(item.transform.position,fire.position+Vector3.up*.25f)<.5f)
+        if(item.kind==CampfireQuestItem.Kind.Wood && NearFire(item.transform.position))
         { Deposit(slot); RefreshHud(); return true; }
+        if(item.kind==CampfireQuestItem.Kind.FuelWood && NearFire(item.transform.position) && survival && survival.AddFuel())
+        {
+            held[slot]=null; item.transform.SetParent(null,true);
+            Destroy(item.gameObject); RefreshHud(); return true;
+        }
         held[slot]=null; item.transform.SetParent(null,true);
         SetPickupPhysics(item,true);
         item.GetComponent<Rigidbody>().linearVelocity=velocity[slot];
         if(item.transform==tool) HasTool=false;
         RefreshHud(); return true;
+    }
+    public bool NearFire(Vector3 point)
+    {
+        var offset=point-(fire.position+Vector3.up*.25f);
+        return Mathf.Abs(offset.y)<=placementHeight && new Vector2(offset.x,offset.z).sqrMagnitude<=placementRadius*placementRadius;
     }
     void Deposit(int slot)
     {
@@ -190,7 +216,7 @@ public class CampfireWoodQuest : MonoBehaviour
     }
     public bool TryIgnite()
     {
-        if(!HasTool || CurrentStage!=Stage.LightFire || Vector3.Distance(tool.position,fire.position+Vector3.up*.25f)>.75f) return false;
+        if(!HasTool || (CurrentStage!=Stage.LightFire && !(CurrentStage==Stage.Complete && survival && survival.CanRelight)) || !NearFire(tool.position)) return false;
         return Ignite();
     }
     bool Ignite()
@@ -198,18 +224,22 @@ public class CampfireWoodQuest : MonoBehaviour
         foreach(var p in intro.weather.bonfireParticles) p.Play();
         foreach(var l in intro.weather.bonfireLights) l.enabled=true;
         foreach(var a in intro.weather.bonfireAudio) a.Play();
+        if(survival) survival.OnIgnited();
         CurrentStage=Stage.Complete; RefreshHud(); return true;
     }
     void RefreshHud()
     {
-        counter.text=CurrentStage==Stage.Complete?"CAMPFIRE RESTORED":$"WOOD AT FIRE  •  {DepositedCount}/{wood.Length}";
+        bool holdingAxe=survival && IsHeld(survival.axe);
+        hud.SetActive(CurrentStage!=Stage.Waiting || holdingAxe);
+        counter.text=CurrentStage==Stage.Complete && survival ? survival.FireStatus : CurrentStage==Stage.Complete?"CAMPFIRE RESTORED":$"WOOD AT FIRE  •  {DepositedCount}/{wood.Length}";
         instruction.text=CurrentStage switch
         {
             Stage.CollectWood or Stage.BringWood=>"Hold grip to carry • Release to drop\nBring each piece to the bonfire",
             Stage.FindTool=>backpackContents.activeSelf?"Hold grip to take the lighter":(backpack.GetComponent<ShoulderBackpack>() is ShoulderBackpack bag && !bag.Dropped?"Grip near your right shoulder\nto drop your backpack":"Open the backpack on the ground"),
             Stage.LightFire=>HasTool?"Hold the lighter near the wood\nPress that hand's trigger to light":"Pick up the dropped lighter\nHold grip to carry it",
-            Stage.Complete=>"Well done! Enjoy the warm fire.",
+            Stage.Complete=>survival ? survival.Instruction : "Well done! Enjoy the warm fire.",
             _=>""
         };
+        if(holdingAxe) instruction.text=survival.AxeInstruction;
     }
 }

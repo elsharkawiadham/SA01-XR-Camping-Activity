@@ -17,6 +17,15 @@ public class ParrotGuidePresentation : MonoBehaviour
     float visibility, lastSpeech=-100;
     string retained="";
     float backpackHintUntil;
+    float nightWarningUntil;
+    public AudioClip nightWarningClip;
+    public const string NightWarning="Now comes the funny part: it's night! Try to keep the fire running to avoid any dangerous animals getting closer.";
+    public void ShowNightWarning(AudioClip clip)
+    {
+        nightWarningClip=clip;
+        nightWarningUntil=Time.time+(clip?clip.length:14f)+2;
+        if(clip) { entrance.parrotVoice.clip=clip; entrance.parrotVoice.loop=false; entrance.parrotVoice.Play(); }
+    }
     public void ShowBackpackHint() { backpackHintUntil=Time.time+10f; }
     public void HideBackpackHint() { backpackHintUntil=0; }
     void Awake()
@@ -74,7 +83,15 @@ public class ParrotGuidePresentation : MonoBehaviour
         }
         speaker.text=storm?"YOUR GUIDE  /  A PASSING SHOWER":woodCollectedPrompt && source.clip==woodCollectedPrompt?"SCENE 03  /  WOOD COLLECTED":firewoodPrompt && source.clip==firewoodPrompt?"SCENE 03  /  RESTORING THE CAMPFIRE":source.clip==entrance.questJumpPrompt?"YOUR GUIDE  /  JUMPING OVER LOGS":"YOUR GUIDE  /  WELCOME TO THE CAMPSITE";
         if(backpackHint) speaker.text="YOUR GUIDE  /  FIND THE LIGHTER";
-        bool showBird=!storm && (backpackHint || speaking || Time.time-lastSpeech<1.2f);
+        bool nightWarning=!storm && Time.time<nightWarningUntil;
+        if(nightWarning)
+        {
+            float fraction=nightWarningClip && entrance.parrotVoice.isPlaying ? entrance.parrotVoice.time/nightWarningClip.length : 1;
+            caption.text=fraction<.3f ? "Now comes the funny part: it's night!" : fraction<.65f ? "Try to keep the fire running" : "to avoid any dangerous animals getting closer.";
+            speaker.text="YOUR GUIDE  /  NIGHTFALL";
+            card.gameObject.SetActive(true); card.alpha=1; progress.fillAmount=1;
+        }
+        bool showBird=!storm && (nightWarning || backpackHint || speaking || Time.time-lastSpeech<1.2f);
         visibility=Mathf.MoveTowards(visibility,showBird?1:0,Time.deltaTime*1.3f);
         welcomeBird.gameObject.SetActive(visibility>0);
         welcomeBird.localPosition=home+Vector3.right*(1-Mathf.SmoothStep(0,1,visibility))*2.5f+Vector3.up*Mathf.Sin(Time.time*2)*0.015f;

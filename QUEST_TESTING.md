@@ -1,5 +1,18 @@
 # Testing on Quest 3 from this Mac
 
+## Survival interaction acceptance (Windows Quest Link)
+
+- Release each initial wood piece from either hand at the edge of the expanded fire zone (about 1.25 m horizontally, up to 1.5 m above/below its centre). It should snap to the stack exactly once; farther releases should fall normally.
+- Before starting the fire quest, open/close the tent by selecting it. Enter while crouching beside the front pole, close from inside using the handle, then reopen and leave. Check that the open tent's collider does not block the doorway or trap the player.
+- Pick up the axe with either hand. Three distinct swings into the stump should create one loose log; resting the head on the stump must not generate repeated cuts. Also test selecting the stump with the held axe nearby. Dropping the axe must stop cutting.
+- Drop chopped wood near a lit fire: fuel increases, and each log is consumed only once. At full capacity it must remain available. Use up loose logs and confirm further chopping works.
+- Verify sunset does not begin before six minutes from the first ignition. It fades over 40 seconds, and the night voice/captions occur once. Relighting must not reset the timer.
+- Let fuel run down: flame, light and sound diminish, then stop. Add wood and use the held lighter to relight. Confirm fuel added to an extinguished fire does not ignite by itself.
+- Toggle both lanterns during day and night. At full darkness confirm no environmental light remains; only fire and switched-on lanterns illuminate the scene. Check stereo readability of the fuel HUD and night captions.
+- Throw the axe, lighter, or chopped log beyond the play area and verify recovery. Check repeated chopping stays responsive and does not build up unlimited loose objects.
+
+Automated logic check: `CampsiteSurvivalCheck.Run` via Unity `-executeMethod` in batch mode (omit `-quit`). The test advances the internal clock to check the six-minute boundary; a real-time Windows playthrough is still required. Dangerous-animal AI is not included.
+
 ## Backpack and lighter regression checks (Windows Quest Link)
 
 With the Windows project running through Quest Link:

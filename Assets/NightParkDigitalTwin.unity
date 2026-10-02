@@ -8427,6 +8427,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Range
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Color.g
+      value: 0.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Intensity
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
       propertyPath: m_Name
       value: Lantern (1)
@@ -8442,6 +8466,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
       insertIndex: -1
       addedObject: {fileID: 891042035}
+    - targetCorrespondingSourceObject: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891042040}
+    - targetCorrespondingSourceObject: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891042039}
     - targetCorrespondingSourceObject: {fileID: 5898110451297402865, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
       insertIndex: -1
       addedObject: {fileID: 450185783}
@@ -8455,6 +8485,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1698895579}
   m_SourcePrefab: {fileID: 100100000, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+--- !u!108 &216886321 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+  m_PrefabInstance: {fileID: 216886320}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &219268636 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 867145955890560498, guid: 6a2751bc06ebcd242845221444c1b1b8, type: 3}
@@ -10258,6 +10293,209 @@ CapsuleCollider:
   m_Height: 1.2717628
   m_Direction: 1
   m_Center: {x: -0.38511658, y: -0.8138776, z: 0.022369385}
+--- !u!1 &286673212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 286673213}
+  - component: {fileID: 286673218}
+  - component: {fileID: 286673217}
+  - component: {fileID: 286673216}
+  - component: {fileID: 286673215}
+  - component: {fileID: 286673214}
+  m_Layer: 0
+  m_Name: Tent Door Handle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &286673213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286673212}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -70.41943, y: 5.433808, z: 21.588514}
+  m_LocalScale: {x: 0.12, y: 0.12, z: 0.12}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1839559654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &286673214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286673212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 6
+  quest: {fileID: 668676872}
+  index: 0
+--- !u!114 &286673215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286673212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+--- !u!23 &286673216
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286673212}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &286673217
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286673212}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &286673218
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286673212}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &287061066 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7985502902848588192, guid: 3fc0673b36319a746a5eb5c7f04048e1, type: 3}
@@ -14491,6 +14729,95 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 353007452943044032, guid: b2ce20601af6a484b9deb3c505ba8dc4, type: 3}
   m_PrefabInstance: {fileID: 1797709321}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &425268952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425268944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 8
+  quest: {fileID: 668676872}
+  index: 0
+--- !u!114 &425268953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425268944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
 --- !u!1 &425662225
 GameObject:
   m_ObjectHideFlags: 0
@@ -24130,6 +24457,7 @@ GameObject:
   m_Component:
   - component: {fileID: 668676871}
   - component: {fileID: 668676872}
+  - component: {fileID: 668676873}
   m_Layer: 0
   m_Name: Scene 03 | Collect Wood and Relight
   m_TagString: Untagged
@@ -24154,6 +24482,7 @@ Transform:
   - {fileID: 1624682367}
   - {fileID: 1883880086}
   - {fileID: 1780385586}
+  - {fileID: 1081974281}
   m_Father: {fileID: 1081060660}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &668676872
@@ -24184,6 +24513,40 @@ MonoBehaviour:
   instruction: {fileID: 834021142}
   hud: {fileID: 1054392439}
   collectedSpeech: {fileID: 8300000, guid: ec2cfca6d933b4d62b9763ff9d614934, type: 3}
+  survival: {fileID: 668676873}
+  placementRadius: 1.25
+  placementHeight: 1.5
+--- !u!114 &668676873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668676870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 253f039750efa42fcb79671a73c28e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampsiteSurvival
+  quest: {fileID: 668676872}
+  closedTent: {fileID: 1732800113}
+  openTent: {fileID: 1218008061}
+  axe: {fileID: 3756374881064032705}
+  axeHead: {fileID: 3756374881064032700}
+  choppingBlock: {fileID: 425268948}
+  woodSpawn: {fileID: 1081974281}
+  fuelPrefab: {fileID: 8503609110982609348, guid: 0a4fb9d0fe60f4f97a19030cccd5cc2a, type: 3}
+  lanterns:
+  - {fileID: 216886321}
+  - {fileID: 1361147365}
+  nightSpeech: {fileID: 8300000, guid: 0b8bc28986aeb49b388b2a7e7da986fd, type: 3}
+  secondsUntilSunset: 360
+  sunsetDuration: 40
+  maximumFuel: 240
+  initialFuel: 180
+  fuelPerLog: 60
+  cutsPerLog: 3
+  maxLooseWood: 8
 --- !u!1 &671350037 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 79006218848884596, guid: 258bbe2c571bb1948b9673732e6400b5, type: 3}
@@ -32665,6 +33028,95 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2406901837218620429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
   m_PrefabInstance: {fileID: 216886320}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &891042039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891042031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 7
+  quest: {fileID: 668676872}
+  index: 0
+--- !u!114 &891042040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891042031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
 --- !u!4 &892355031 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4917141034356146450, guid: 6c3b15153ca57ff4bb4e841e953d6753, type: 3}
@@ -40431,6 +40883,37 @@ Transform:
   - {fileID: 2039693401}
   m_Father: {fileID: 165993802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1081974280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1081974281}
+  m_Layer: 0
+  m_Name: Chopped Wood Spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1081974281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081974280}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.389551, y: 1.0016357, z: -11.706754}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 668676871}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1082156699
 GameObject:
   m_ObjectHideFlags: 0
@@ -47065,6 +47548,197 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 105061261883826652, guid: 01ebf7813fa7d9241acc3417f21ac751, type: 3}
+--- !u!1001 &1218008059
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1839559654}
+    m_Modifications:
+    - target: {fileID: 2330240684818041486, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_Name
+      value: Open Green Tent
+      objectReference: {fileID: 0}
+    - target: {fileID: 2330240684818041486, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -90.50635
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.10047531
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.852144
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.6761074
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -8.6515826e-17
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7368031
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 3.716536e-18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2330240684818041486, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1218008064}
+    - targetCorrespondingSourceObject: {fileID: 2330240684818041486, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1218008063}
+    - targetCorrespondingSourceObject: {fileID: 2330240684818041486, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1218008062}
+  m_SourcePrefab: {fileID: 100100000, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+--- !u!4 &1218008060 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+  m_PrefabInstance: {fileID: 1218008059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1218008061 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2330240684818041486, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+  m_PrefabInstance: {fileID: 1218008059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1218008062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218008061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 6
+  quest: {fileID: 668676872}
+  index: 0
+--- !u!114 &1218008063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218008061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+--- !u!64 &1218008064
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218008061}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5070986642397005458, guid: 045a160ff1e9a5d428a8d14ea795d80b, type: 3}
 --- !u!1 &1218253039 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3337439753007079573, guid: f7383ef73e91b3944bd2fa891ffe9910, type: 3}
@@ -51292,6 +51966,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Range
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Color.g
+      value: 0.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      propertyPath: m_Intensity
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
       propertyPath: m_Name
       value: Lantern (1)
@@ -51303,6 +52001,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1675796581}
+    - targetCorrespondingSourceObject: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1675796583}
+    - targetCorrespondingSourceObject: {fileID: 3039042285323353783, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1675796582}
     - targetCorrespondingSourceObject: {fileID: 5898110451297402865, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1049882894}
@@ -51313,6 +52017,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 34583814}
   m_SourcePrefab: {fileID: 100100000, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+--- !u!108 &1361147365 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 2805092803194377429, guid: 2c0b11e6e9eec01438e7b0c2fa94b421, type: 3}
+  m_PrefabInstance: {fileID: 1361147364}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1361527366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63305,6 +64014,95 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5420149580168298667, guid: b7d325a9a9c13ee499541fa5a65a4cc4, type: 3}
+--- !u!114 &1675796582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258329471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 7
+  quest: {fileID: 668676872}
+  index: 0
+--- !u!114 &1675796583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258329471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
 --- !u!1001 &1676007044
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69726,6 +70524,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1129826008943040378, guid: b2ce20601af6a484b9deb3c505ba8dc4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 425268948}
+    - targetCorrespondingSourceObject: {fileID: 1129826008943040378, guid: b2ce20601af6a484b9deb3c505ba8dc4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 425268953}
+    - targetCorrespondingSourceObject: {fileID: 1129826008943040378, guid: b2ce20601af6a484b9deb3c505ba8dc4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 425268952}
   m_SourcePrefab: {fileID: 100100000, guid: b2ce20601af6a484b9deb3c505ba8dc4, type: 3}
 --- !u!1 &1798042239
 GameObject:
@@ -71362,6 +72166,8 @@ Transform:
   - {fileID: 8315855918310858059}
   - {fileID: 6305140674813692238}
   - {fileID: 1675796578}
+  - {fileID: 1218008060}
+  - {fileID: 286673213}
   m_Father: {fileID: 1832940796}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1839823619 stripped
@@ -80687,7 +81493,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6462439880451659912, guid: 252b74a90f21d0740b8b979c16188107, type: 3}
 --- !u!1001 &2033280239
@@ -84644,6 +85450,7 @@ MonoBehaviour:
   leftWing: {fileID: 1192277418}
   rightWing: {fileID: 2097294883}
   beak: {fileID: 1870135800}
+  nightWarningClip: {fileID: 0}
 --- !u!1 &2128137918 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8404248166753950262, guid: f1ad634f565abb144aaf0ae00b659d14, type: 3}
@@ -85567,6 +86374,95 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6874309619895889771, guid: 51f69b1a7f5c7d643ab39cf7a2d92ce4, type: 3}
+--- !u!114 &543450652350252180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732800113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 6
+  quest: {fileID: 668676872}
+  index: 0
+--- !u!114 &543450652350252181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732800113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
 --- !u!1001 &1480396949784776020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85809,6 +86705,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4098340380049956745, guid: 99f06f5819599004ebb65899962dd965, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3756374881064032702}
+    - targetCorrespondingSourceObject: {fileID: 4098340380049956745, guid: 99f06f5819599004ebb65899962dd965, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3756374881064032704}
+    - targetCorrespondingSourceObject: {fileID: 4098340380049956745, guid: 99f06f5819599004ebb65899962dd965, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3756374881064032705}
+    - targetCorrespondingSourceObject: {fileID: 4098340380049956745, guid: 99f06f5819599004ebb65899962dd965, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3756374881064032703}
     - targetCorrespondingSourceObject: {fileID: 8388375893393528792, guid: 99f06f5819599004ebb65899962dd965, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2032822086}
@@ -85816,6 +86721,11 @@ PrefabInstance:
 --- !u!4 &3756374881064032699 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3723327283762824499, guid: 99f06f5819599004ebb65899962dd965, type: 3}
+  m_PrefabInstance: {fileID: 3756374881064032698}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3756374881064032700 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6739217880560438556, guid: 99f06f5819599004ebb65899962dd965, type: 3}
   m_PrefabInstance: {fileID: 3756374881064032698}
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &3756374881064032702
@@ -85837,9 +86747,125 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7108186854817683748, guid: 252b74a90f21d0740b8b979c16188107, type: 3}
+--- !u!54 &3756374881064032703
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948975284}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &3756374881064032704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948975284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+--- !u!114 &3756374881064032705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948975284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad92990c160bf46c0932ed792c63acf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireQuestItem
+  kind: 4
+  quest: {fileID: 668676872}
+  index: 0
 --- !u!1001 &3934511245877766096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86158,6 +87184,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6336144209985197613, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 543450652350252179}
+    - targetCorrespondingSourceObject: {fileID: 6336144209985197613, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 543450652350252181}
+    - targetCorrespondingSourceObject: {fileID: 6336144209985197613, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 543450652350252180}
   m_SourcePrefab: {fileID: 100100000, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
 --- !u!1001 &8315855918310858058
 PrefabInstance:
