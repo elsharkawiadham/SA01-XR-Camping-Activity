@@ -1,5 +1,14 @@
 # Testing on Quest 3 from this Mac
 
+## Interaction repair acceptance (Windows Quest Link)
+
+- Build the first fire using three chopped logs, then repeat with a mix of original sticks and chopped logs. Release at the rim or above the fire: each piece should snap exactly once and the third should unlock the lighter.
+- Grab the axe in each hand: the lower handle should sit in the palm. Test three separate swings and three trigger presses near the stump; holding the trigger must not produce repeated cuts.
+- Open the tent for the first time: the parrot should explain right-controller B once, with captions. Close/reopen and confirm no repetition.
+- Press B to crouch, walk inside, and try standing under the roof: the player should remain crouched. Walk outside and press B to stand. Check hands, walking, turning and teleporting while crouched. Desktop preview uses C.
+
+Automated repair check: `InteractionRepairPlayCheck.Run` checks initial chopped-log placement, ignition, handle anchor, cut cooldown, crouch height and roof clearance. These checks do not replace controller comfort and collision testing on Quest Link.
+
 ## Survival interaction acceptance (Windows Quest Link)
 
 Validation on macOS (2026-10-02): survival logic check and original backpack/lighter regression passed. Open-tent and nighttime lighting previews were rendered and inspected. Point lights were enabled in the Performance URP configuration, and baked daytime illumination is removed at sunset. The automated timer check advances the internal clock. Physical axe swings, tent entry, night visibility, performance, and the full real-time sequence still require Windows Quest Link testing before a release.

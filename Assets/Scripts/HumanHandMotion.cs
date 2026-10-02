@@ -18,7 +18,7 @@ public class HumanHandMotion : MonoBehaviour
     {
         float holdingCurl=quest.GripCurl(pose.left);
         curl=Mathf.MoveTowards(curl,holdingCurl>0?holdingCurl:CampsiteXRInput.Grip(pose.left),Time.deltaTime*6);
-        for(int i=0;i<joints.Length;i++) joints[i].localRotation=rest[i]*Quaternion.Euler((joints[i].name.Contains("Thumb")?18:45)*curl,0,0);
+        for(int i=0;i<joints.Length;i++) joints[i].localRotation=rest[i]*Quaternion.Euler((joints[i].name.Contains("Thumb")?25:holdingCurl>0?65:45)*curl,0,0);
         var yaw=Quaternion.Euler(0,pose.head.eulerAngles.y,0);
         var shoulder=pose.head.position+yaw*new Vector3(pose.left?-.19f:.19f,-.23f,-.09f);
         var wrist=model.TransformPoint(new Vector3(0,0,-.08f));
@@ -29,5 +29,4 @@ public class HumanHandMotion : MonoBehaviour
         t.position=(a+b)*.5f; t.rotation=Quaternion.FromToRotation(Vector3.up,b-a); t.localScale=new Vector3(width,Vector3.Distance(a,b)*.5f,width);
     }
 }
-
 

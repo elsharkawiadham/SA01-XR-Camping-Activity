@@ -56,6 +56,9 @@ public static class CampsiteSurvivalCheck
                 Check(s.TentOpen && s.openTent.activeSelf && !s.closedTent.activeSelf,"Open tent replaces closed collision mesh");
                 Set(s,"lastTentToggle",-10f);
                 Check(q.Interact(s.openTent.GetComponent<CampfireQuestItem>()) && !s.TentOpen,"Tent closes from inside");
+                Call(s,"Update");
+                Check(s.TentHintCount==1,"First tent opening gives crouch instruction once");
+                q.intro.entrance.parrotVoice.Stop();
                 foreach(var l in s.lanterns)
                 {
                     var item=l.GetComponentInParent<CampfireQuestItem>(); Move(q,item.transform.position+Vector3.up);

@@ -11,7 +11,7 @@ public class CampsitePickupRecovery : MonoBehaviour
     { quest=owner; item=GetComponent<CampfireQuestItem>(); home=safePosition; rotation=transform.rotation; }
     void Update()
     {
-        if(!quest || !item || quest.IsHeld(item)) return;
+        if(!quest || !item || quest.IsHeld(item) || transform.IsChildOf(quest.fire)) return;
         if(transform.position.y>=home.y-3 && Vector3.Distance(transform.position,home)<30) return;
         transform.SetPositionAndRotation(home,rotation);
         var body=GetComponent<Rigidbody>();

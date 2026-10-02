@@ -33,16 +33,16 @@ This is a **Windows PC VR** workflow, not an Android APK installation. macOS can
 4. Pick up wood; your backpack drops to the ground. Bring all **three** pieces to the fire and release them near it to place them.
 5. Open the backpack and take the lighter. If you leave it unopened for **30 seconds after placing the third piece**, the parrot appears with a text reminder. Opening the backpack cancels/dismisses it.
 6. Hold the lighter near the wood and press that hand's trigger to restore the fire. You can release the lighter and pick it up again.
-7. Grip the axe beside the stump. Swing the axe head into the stump three times to produce another piece of firewood. For an alternative to swinging, select the stump while holding the axe head close to it. Lift the axe away between swings. The HUD shows cut progress.
-8. Release wood within about **1.25 metres horizontally** of the bonfire to snap it into the fire. Extra chopped wood replenishes fuel after the initial fire is lit. A full fire will leave additional wood available instead of consuming it.
+7. Grip the axe beside the stump. Swing the axe head into the stump three times to produce another piece of firewood. Alternatively, press the trigger on the hand holding the axe while its head is close to the stump. Lift the axe away between swings. The HUD shows cut progress.
+8. Release wood within about **1.25 metres horizontally** of the bonfire to snap it into the fire. Both original sticks and chopped logs count toward the initial three pieces. Dropped wood also snaps when it falls into the placement area. Extra wood replenishes fuel after the initial fire is lit. A full fire will leave additional wood available instead of consuming it.
 9. **Six minutes after the first ignition**, sunset begins and fades to darkness over **40 seconds**. The parrot delivers the night warning. There are no approaching animals implemented yet; this version uses the warning as atmosphere.
 10. During sunset/night, fuel drains each second: the initial supply lasts three minutes, each extra log adds one minute, and capacity is four minutes. Flame size, light, and audio fade as fuel falls. If it goes out, add wood and use the lighter again. Relighting does not restart the sunset timer.
 
-**Tent:** select the fabric or the small door handle to open/close it at any stage. Enter through the open front, beside the centre pole; crouch under the sloping roof if necessary. The handle works from inside too.
+**Tent:** select the fabric or the small door handle to open/close it at any stage. Enter through the open front, beside the centre pole; press **B on the right controller** to crouch. Press B again outside to stand; standing is blocked beneath a low roof. The parrot explains this on the first opening. The handle works from inside too. Desktop preview uses **C** to crouch.
 
 **Lanterns:** select a lantern to toggle its light. Both start off. At full darkness the environmental lights fade out, leaving the bonfire and any lanterns you have switched on.
 
-The night warning currently uses synthesized speech, which may sound different from the earlier parrot recordings. The axe, lighter, and chopped wood return to their starting area if they fall below the terrain or are thrown far outside the campsite. Up to eight loose chopped pieces are allowed at once.
+The night warning and tent instruction use synthesized speech, which may sound different from the earlier parrot recordings. The axe, lighter, and chopped wood return to their starting area if they fall below the terrain or are thrown far outside the campsite. Up to eight loose chopped pieces are allowed at once.
 
 | Control | Action |
 | --- | --- |
@@ -50,9 +50,10 @@ The night warning currently uses synthesized speech, which may sound different f
 | Right thumbstick left/right | Turn |
 | Right thumbstick forward, aim, release | Teleport |
 | Right controller A | Jump |
+| Right controller B | Toggle crouch / stand |
 | Trigger | Select signs/buttons; ignite when holding the lighter near the wood |
 | Hold grip / release grip | Carry / drop wood or lighter |
-| Grip the axe, swing into stump (or select nearby stump) | Chop extra fuel, three cuts per piece |
+| Grip the axe, swing into stump (or press the axe hand’s trigger near stump) | Chop extra fuel, three cuts per piece |
 | Select tent / door handle | Open or close the tent anytime |
 | Select lantern | Toggle its light |
 

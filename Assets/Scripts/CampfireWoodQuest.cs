@@ -33,6 +33,8 @@ public class CampfireWoodQuest : MonoBehaviour
     readonly Vector3[] previousPosition=new Vector3[2], velocity=new Vector3[2];
     readonly float[] releaseAfter=new float[2];
     readonly Queue<(CampfireQuestItem item,bool left)> pending=new Queue<(CampfireQuestItem,bool)>();
+    readonly HashSet<CampfireQuestItem> placedWood=new HashSet<CampfireQuestItem>();
+    readonly List<CampfireQuestItem> releasedWood=new List<CampfireQuestItem>();
     void Awake()
     {
         picked=new bool[wood.Length]; deposited=new bool[wood.Length];
@@ -103,6 +105,12 @@ public class CampfireWoodQuest : MonoBehaviour
             previousPosition[i]=Hand(i).position;
         }
         while(pending.Count>0) { var request=pending.Dequeue(); Interact(request.item,request.left); }
+        for(int i=releasedWood.Count-1;i>=0;i--)
+        {
+            var item=releasedWood[i];
+            if(!item || IsHeld(item) || placedWood.Contains(item)) { releasedWood.RemoveAt(i); continue; }
+            if(NearFire(item.transform.position) && PlaceWood(item)) releasedWood.RemoveAt(i);
+        }
     }
     public void UpdateGrip(bool left,float grip) { if(grip<.25f) ReleaseHeld(left); }
     public bool Interact(CampfireQuestItem item)=>Interact(item,item && item.kind==CampfireQuestItem.Kind.Wood);
@@ -115,25 +123,26 @@ public class CampfireWoodQuest : MonoBehaviour
             foreach(var c in item.GetComponentsInChildren<Collider>()) if(c.enabled) distance=Mathf.Min(distance,Vector3.Distance(head,c.bounds.ClosestPoint(head)));
         if(distance>3) return false;
         if(survival && survival.Interact(item)) return true;
-        if(item.kind==CampfireQuestItem.Kind.Axe || item.kind==CampfireQuestItem.Kind.FuelWood)
+        if(item.kind==CampfireQuestItem.Kind.Axe)
         {
             if(held[left?0:1]) return false;
             Hold(item,left); return true;
         }
         if(CurrentStage==Stage.Waiting) return false;
-        if(item.kind==CampfireQuestItem.Kind.Wood)
+        if(item.kind==CampfireQuestItem.Kind.Wood || item.kind==CampfireQuestItem.Kind.FuelWood)
         {
             int i=item.index;
-            if((CurrentStage!=Stage.CollectWood && CurrentStage!=Stage.BringWood) || i<0 || i>=wood.Length || deposited[i] || held[left?0:1]) return false;
+            if(placedWood.Contains(item) || held[left?0:1]) return false;
             Hold(item,left);
             var bag=backpack.GetComponent<ShoulderBackpack>();
             if(bag) bag.Drop();
-            if(!picked[i]) { picked[i]=true; CollectedCount++; if(CollectedCount==wood.Length) { CurrentStage=Stage.BringWood; speechPending=true; } }
+            if(item.kind==CampfireQuestItem.Kind.Wood && i>=0 && i<wood.Length && !picked[i])
+            { picked[i]=true; CollectedCount++; if(CollectedCount==wood.Length && DepositedCount<wood.Length) { CurrentStage=Stage.BringWood; speechPending=true; } }
         }
         else if(item.kind==CampfireQuestItem.Kind.Bonfire && (CurrentStage==Stage.CollectWood || CurrentStage==Stage.BringWood))
         {
             bool placed=false;
-            for(int i=0;i<2;i++) if(held[i] && held[i].kind==CampfireQuestItem.Kind.Wood) { Deposit(i); placed=true; }
+            for(int i=0;i<2;i++) if(held[i] && IsWood(held[i])) { Deposit(i); placed=true; }
             if(!placed) return false;
         }
         else if(item.kind==CampfireQuestItem.Kind.Backpack && CurrentStage==Stage.FindTool)
@@ -167,22 +176,24 @@ public class CampfireWoodQuest : MonoBehaviour
         item.transform.localPosition=item.kind==CampfireQuestItem.Kind.Wood ? new Vector3(0,-.033f,-.018f) : new Vector3(0,-.026f,-.018f);
         item.transform.localRotation=item.kind==CampfireQuestItem.Kind.Wood ? Quaternion.identity : Quaternion.Euler(0,0,left?-90:90);
         if(item.kind==CampfireQuestItem.Kind.FuelWood) item.transform.localRotation=Quaternion.identity;
-        if(item.kind==CampfireQuestItem.Kind.Axe) item.transform.localRotation=Quaternion.Euler(0,0,left?-20:20);
+        if(item.kind==CampfireQuestItem.Kind.Axe)
+        {
+            item.transform.localScale=Vector3.one*.12f;
+            item.transform.localRotation=Quaternion.Euler(45,0,0);
+            // Grip the lower handle, not the imported model's centre pivot.
+            item.transform.localPosition=new Vector3(0,-.035f,.025f)-item.transform.localRotation*(new Vector3(0,-1.1f,0)*.12f);
+        }
     }
     public bool ReleaseHeld(bool left)
     {
         int slot=left?0:1; var item=held[slot]; if(!item) return false;
-        if(item.kind==CampfireQuestItem.Kind.Wood && NearFire(item.transform.position))
-        { Deposit(slot); RefreshHud(); return true; }
-        if(item.kind==CampfireQuestItem.Kind.FuelWood && NearFire(item.transform.position) && survival && survival.AddFuel())
-        {
-            held[slot]=null; item.transform.SetParent(null,true);
-            Destroy(item.gameObject); RefreshHud(); return true;
-        }
+        if(IsWood(item) && NearFire(item.transform.position) && PlaceWood(item))
+        { held[slot]=null; RefreshHud(); return true; }
         held[slot]=null; item.transform.SetParent(null,true);
         SetPickupPhysics(item,true);
         item.GetComponent<Rigidbody>().linearVelocity=velocity[slot];
         if(item.transform==tool) HasTool=false;
+        if(IsWood(item) && !releasedWood.Contains(item)) releasedWood.Add(item);
         RefreshHud(); return true;
     }
     public bool NearFire(Vector3 point)
@@ -192,8 +203,19 @@ public class CampfireWoodQuest : MonoBehaviour
     }
     void Deposit(int slot)
     {
-        var item=held[slot]; held[slot]=null;
-        deposited[item.index]=true;
+        if(PlaceWood(held[slot])) held[slot]=null;
+    }
+    static bool IsWood(CampfireQuestItem item)=>item.kind==CampfireQuestItem.Kind.Wood || item.kind==CampfireQuestItem.Kind.FuelWood;
+    bool PlaceWood(CampfireQuestItem item)
+    {
+        if(!item || placedWood.Contains(item) || CurrentStage==Stage.Waiting) return false;
+        if(DepositedCount>=wood.Length)
+        {
+            if(!survival || !survival.AddFuel()) return false;
+            placedWood.Add(item); item.transform.SetParent(null,true); Destroy(item.gameObject); return true;
+        }
+        placedWood.Add(item);
+        if(item.kind==CampfireQuestItem.Kind.Wood && item.index>=0 && item.index<deposited.Length) deposited[item.index]=true;
         item.transform.SetParent(fire,true);
         item.transform.position=fire.position+new Vector3((DepositedCount-1)*.08f,.15f+DepositedCount*.045f,0);
         item.transform.rotation=Quaternion.Euler(0,DepositedCount%2==0?0:10,0);
@@ -203,7 +225,9 @@ public class CampfireWoodQuest : MonoBehaviour
         {
             CurrentStage=Stage.FindTool;
             backpackHintAt=Time.time+30f;
+            speechPending=false;
         }
+        return true;
     }
     static void SetPickupPhysics(CampfireQuestItem item,bool dropped)
     {

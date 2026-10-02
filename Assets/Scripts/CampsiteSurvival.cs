@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // Continues the existing campfire quest; all times are gameplay seconds.
+[DefaultExecutionOrder(300)]
 public class CampsiteSurvival : MonoBehaviour
 {
     public CampfireWoodQuest quest;
@@ -14,6 +15,10 @@ public class CampsiteSurvival : MonoBehaviour
     public GameObject fuelPrefab;
     public Light[] lanterns;
     public AudioClip nightSpeech;
+    public AudioClip tentSpeech,cutSound;
+    public int TentHintCount {get;private set;}
+    bool tentHintPending,axeTriggerBefore,axeHeldBefore;
+    AudioSource chopAudio;
     public float secondsUntilSunset=360, sunsetDuration=40;
     public float maximumFuel=240, initialFuel=180, fuelPerLog=60;
     public int cutsPerLog=3, maxLooseWood=8;
@@ -22,7 +27,7 @@ public class CampsiteSurvival : MonoBehaviour
     public bool FireLit {get;private set;}
     public float Fuel {get;private set;}
     public bool CanRelight=>everLit && !FireLit && Fuel>0;
-    public string AxeInstruction=>$"AXE • {cuts}/{cutsPerLog} CUTS\nSwing into the stump, or select it with the axe nearby";
+    public string AxeInstruction=>$"AXE • {cuts}/{cutsPerLog} CUTS\nSwing at the stump, or press your axe hand's trigger nearby";
     public string FireStatus=>$"FIRE FUEL  •  {Mathf.CeilToInt(100*Fuel/maximumFuel)}%";
     public string Instruction=>!FireLit ? "Add chopped wood, then use the lighter to relight" : NightStarted ? "Chop wood and drop it near the fire to refuel\nSelect a lantern for light • Select the tent to shelter" : "Fire restored • Prepare wood before nightfall\nGrip the axe; chop at the stump • Select the tent to open";
     readonly List<GameObject> looseWood=new List<GameObject>();
@@ -47,6 +52,7 @@ public class CampsiteSurvival : MonoBehaviour
     {
         quest.survival=this;
         quest.PrepareBody(axe.transform);
+        chopAudio=choppingBlock.gameObject.AddComponent<AudioSource>(); chopAudio.playOnAwake=false; chopAudio.spatialBlend=1; chopAudio.volume=.5f;
         foreach(var pickup in new[]{axe,quest.tool.GetComponent<CampfireQuestItem>()})
             pickup.gameObject.AddComponent<CampsitePickupRecovery>().Initialize(quest,pickup.transform.position);
         lastHead=axeHead.position;
@@ -88,7 +94,9 @@ public class CampsiteSurvival : MonoBehaviour
         {
             if(Time.time-lastTentToggle<.4f) return true;
             lastTentToggle=Time.time;
-            TentOpen=!TentOpen; closedTent.SetActive(!TentOpen); openTent.SetActive(TentOpen); return true;
+            TentOpen=!TentOpen; closedTent.SetActive(!TentOpen); openTent.SetActive(TentOpen);
+            if(TentOpen && TentHintCount==0) tentHintPending=true;
+            return true;
         }
         if(item.kind==CampfireQuestItem.Kind.Lantern)
         {
@@ -124,6 +132,8 @@ public class CampsiteSurvival : MonoBehaviour
     }
     void Update()
     {
+        if(tentHintPending && !quest.intro.entrance.parrotVoice.isPlaying && !quest.intro.weather.flyingParrot.gameObject.activeSelf && guide)
+        { guide.ShowTentHint(tentSpeech); tentHintPending=false; TentHintCount++; }
         if(everLit && !NightStarted && Time.time-litAt>=secondsUntilSunset) BeginSunset();
         if(NightStarted)
         {
@@ -132,20 +142,33 @@ public class CampsiteSurvival : MonoBehaviour
             if(!nightPromptPlayed && Time.time-sunsetAt>=sunsetDuration && !quest.intro.entrance.parrotVoice.isPlaying && !quest.intro.weather.flyingParrot.gameObject.activeSelf && guide)
             { guide.ShowNightWarning(nightSpeech); nightPromptPlayed=true; }
         }
-        // Require a fresh entry and a moving axe head, rather than counting contact every frame.
+    }
+    void LateUpdate()
+    {
+        bool held=quest.IsHeld(axe);
+        bool pressed=held && CampsiteXRInput.Value(axe.transform.IsChildOf(quest.leftHand),"trigger")>.5f;
+        if(pressed && !axeTriggerBefore) TryCut();
+        axeTriggerBefore=pressed;
+        if(!held || !axeHeldBefore) { axeHeldBefore=held; lastHead=axeHead.position; headInside=false; return; }
+        // Sweep the blade path so a fast swing cannot skip over the chopping target.
         float distance=Vector3.Distance(choppingBlock.bounds.ClosestPoint(axeHead.position),axeHead.position);
         bool inside=distance<.18f;
-        float speed=Time.deltaTime>0 ? Vector3.Distance(lastHead,axeHead.position)/Time.deltaTime : 0;
-        if(inside && !headInside && speed>=.7f && speed<12f) TryCut();
+        var delta=axeHead.position-lastHead;
+        float speed=Time.deltaTime>0 ? delta.magnitude/Time.deltaTime : 0;
+        var target=choppingBlock.bounds; target.Expand(.25f);
+        bool crossed=delta.sqrMagnitude>.00001f && target.IntersectRay(new Ray(lastHead,delta.normalized),out float entry) && entry<=delta.magnitude;
+        if(!headInside && (inside || crossed) && speed>=.3f && delta.magnitude<1.5f) TryCut(crossed);
         if(distance>.28f) headInside=false; else if(inside) headInside=true;
         lastHead=axeHead.position;
     }
-    public bool TryCut()
+    public bool TryCut()=>TryCut(false);
+    bool TryCut(bool sweptHit)
     {
-        if(!quest.IsHeld(axe) || Time.time-lastCut<.65f || Vector3.Distance(choppingBlock.bounds.ClosestPoint(axeHead.position),axeHead.position)>.4f) return false;
-        looseWood.RemoveAll(go=>!go);
+        if(!quest.IsHeld(axe) || Time.time-lastCut<.45f || (!sweptHit && Vector3.Distance(choppingBlock.bounds.ClosestPoint(axeHead.position),axeHead.position)>.65f)) return false;
+        looseWood.RemoveAll(go=>!go || go.transform.IsChildOf(quest.fire));
         if(looseWood.Count>=maxLooseWood) return false;
         lastCut=Time.time;
+        if(cutSound) chopAudio.PlayOneShot(cutSound);
         if(++cuts<cutsPerLog) return true;
         cuts=0;
         var piece=Instantiate(fuelPrefab,woodSpawn.position+Vector3.up*(looseWood.Count*.10f),woodSpawn.rotation);

@@ -24540,6 +24540,8 @@ MonoBehaviour:
   - {fileID: 216886321}
   - {fileID: 1361147365}
   nightSpeech: {fileID: 8300000, guid: 0b8bc28986aeb49b388b2a7e7da986fd, type: 3}
+  tentSpeech: {fileID: 8300000, guid: 9b697c18dddfd46348ca3b4d270c1ae9, type: 3}
+  cutSound: {fileID: 8300000, guid: e5efcf87e2547469da41f1cd11b0b923, type: 3}
   secondsUntilSunset: 360
   sunsetDuration: 40
   maximumFuel: 240
@@ -48458,6 +48460,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1243015980}
+    - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1243015981}
   m_SourcePrefab: {fileID: 100100000, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
 --- !u!1 &1243015966 stripped
 GameObject:
@@ -48626,6 +48631,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1243015981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243015966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f3030bb52c9f48459f52f96157908a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampsiteCrouch
+  crouchedHeight: 0.85
 --- !u!1 &1247080271 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4530787143852028108, guid: 43cdc69d57041ad4e8a19446bc5c84e4, type: 3}
@@ -60104,7 +60122,7 @@ MonoBehaviour:
     aim at the ground, then release
 
 
-    <b>A BUTTON</b>   Jump
+    <b>A</b> Jump     <b>B</b> Crouch / stand
 
 
     <b>TRIGGER</b>   Select signs and buttons'
