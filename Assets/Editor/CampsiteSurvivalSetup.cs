@@ -48,7 +48,7 @@ public static class CampsiteSurvivalSetup
             foreach(var other in lights) if(other!=l) other.enabled=false;
             return l;
         }).ToArray();
-        s.nightSpeech=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Scene1/Audio/ParrotNightWarning.wav");
+        s.nightSpeech=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Scene1/Audio/ParrotNightWarning.mp3");
         if(!s.nightSpeech) throw new System.Exception("Night voice clip is missing");
         EditorUtility.SetDirty(q); EditorUtility.SetDirty(s);
         EditorSceneManager.SaveScene(q.gameObject.scene); AssetDatabase.SaveAssets();

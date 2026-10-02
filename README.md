@@ -43,7 +43,7 @@ This is a **Windows PC VR** workflow, not an Android APK installation. macOS can
 
 **Lanterns:** select a lantern to toggle its light. Both start off. At full darkness the environmental lights fade out, leaving the bonfire and any lanterns you have switched on.
 
-The night warning and tent instruction use synthesized speech, which may sound different from the earlier parrot recordings. The axe, lighter, and chopped wood return to their starting area if they fall below the terrain or are thrown far outside the campsite. Up to eight loose chopped pieces are allowed at once.
+The new tent instruction uses synthesized speech, which may sound different from the earlier parrot recordings. The axe, lighter, and chopped wood return to their starting area if they fall below the terrain or are thrown far outside the campsite. Up to eight loose chopped pieces are allowed at once.
 
 | Control | Action |
 | --- | --- |

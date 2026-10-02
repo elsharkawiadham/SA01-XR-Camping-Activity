@@ -32,7 +32,7 @@ lasts three minutes, each log adds one minute, with a four-minute capacity.
 Original sticks and chopped logs both count toward the first three pieces.
 Release wood near the fire and it snaps in. If the fire goes out, add wood then
 use the lighter again. The animal warning is atmospheric; no animals approach
-in this version. The night warning and tent instruction use synthesized speech.
+in this version. The new tent instruction uses synthesized speech.
 
 EXIT: Alt+F4 in the PC game window. To restart, close and reopen Campsite.exe.
 

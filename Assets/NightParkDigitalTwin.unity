@@ -24512,7 +24512,7 @@ MonoBehaviour:
   counter: {fileID: 2793960}
   instruction: {fileID: 834021142}
   hud: {fileID: 1054392439}
-  collectedSpeech: {fileID: 8300000, guid: ec2cfca6d933b4d62b9763ff9d614934, type: 3}
+  collectedSpeech: {fileID: 0}
   survival: {fileID: 668676873}
   placementRadius: 1.25
   placementHeight: 1.5
@@ -24539,7 +24539,7 @@ MonoBehaviour:
   lanterns:
   - {fileID: 216886321}
   - {fileID: 1361147365}
-  nightSpeech: {fileID: 8300000, guid: 0b8bc28986aeb49b388b2a7e7da986fd, type: 3}
+  nightSpeech: {fileID: 8300000, guid: d547b82f1b50d49ae867090a36150848, type: 3}
   tentSpeech: {fileID: 8300000, guid: 9b697c18dddfd46348ca3b4d270c1ae9, type: 3}
   cutSound: {fileID: 8300000, guid: e5efcf87e2547469da41f1cd11b0b923, type: 3}
   secondsUntilSunset: 360
