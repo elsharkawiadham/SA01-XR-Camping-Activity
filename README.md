@@ -10,8 +10,7 @@ A guided VR campsite experience for **Meta Quest 3 connected to a Windows PC thr
 | --- | --- |
 | Play without Unity | A `Campsite-Windows-….zip` executable package from [Releases](https://github.com/elsharkawiadham/SA01-XR-Camping-Activity/releases), when published |
 | Inspect, edit, or run in Unity | This repository: **Code → Download ZIP**, or clone it |
-|Clone the repository|cd "$env:USERPROFILE\Documents"
-git clone https://github.com/elsharkawiadham/SA01-XR-Camping-Activity.git|
+| Clone the repository|cd "$env:USERPROFILE\Documents" git clone https://github.com/elsharkawiadham/SA01-XR-Camping-Activity.git |
 
 **No tested Windows executable is supplied by this change.** Until one is built, tested, and uploaded to Releases, use the Unity instructions below. GitHub's automatically generated **Source code (zip)** is not a playable Windows build.
 
