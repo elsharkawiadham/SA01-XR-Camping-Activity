@@ -2,6 +2,8 @@
 
 ## Survival interaction acceptance (Windows Quest Link)
 
+Validation on macOS (2026-10-02): survival logic check and original backpack/lighter regression passed. Open-tent and nighttime lighting previews were rendered and inspected. Point lights were enabled in the Performance URP configuration, and baked daytime illumination is removed at sunset. The automated timer check advances the internal clock. Physical axe swings, tent entry, night visibility, performance, and the full real-time sequence still require Windows Quest Link testing before a release.
+
 - Release each initial wood piece from either hand at the edge of the expanded fire zone (about 1.25 m horizontally, up to 1.5 m above/below its centre). It should snap to the stack exactly once; farther releases should fall normally.
 - Before starting the fire quest, open/close the tent by selecting it. Enter while crouching beside the front pole, close from inside using the handle, then reopen and leave. Check that the open tent's collider does not block the doorway or trap the player.
 - Pick up the axe with either hand. Three distinct swings into the stump should create one loose log; resting the head on the stump must not generate repeated cuts. Also test selecting the stump with the held axe nearby. Dropping the axe must stop cutting.
