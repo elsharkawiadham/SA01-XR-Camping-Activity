@@ -8,7 +8,7 @@ A guided VR campsite experience for **Meta Quest 3 connected to a Windows PC thr
 
 | Goal | What you need |
 | --- | --- |
-| Play without Unity | A `Campsite-Windows-….zip` executable package from [Releases](https://github.com/elsharkawiadham/SA01-XR-Individual-Assignment/releases), when published |
+| Play without Unity | A `Campsite-Windows-….zip` executable package from [Releases](https://github.com/elsharkawiadham/SA01-XR-Camping-Activity/releases), when published |
 | Inspect, edit, or run in Unity | This repository: **Code → Download ZIP**, or clone it |
 
 **No tested Windows executable is supplied by this change.** Until one is built, tested, and uploaded to Releases, use the Unity instructions below. GitHub's automatically generated **Source code (zip)** is not a playable Windows build.
@@ -39,7 +39,7 @@ This is a **Windows PC VR** workflow, not an Android APK installation. macOS can
 2. Download and fully extract the repository ZIP, or run:
 
    ```powershell
-   git clone https://github.com/elsharkawiadham/SA01-XR-Individual-Assignment.git
+   git clone https://github.com/elsharkawiadham/SA01-XR-Camping-Activity.git
    ```
 
 3. In Unity Hub, choose **Add → Add project from disk**. Select the extracted folder containing **Assets**, **Packages**, and **ProjectSettings**. Do not create a new VR template project or import this project into another one.
