@@ -28,7 +28,7 @@ Automated logic check: `CampsiteSurvivalCheck.Run` via Unity `-executeMethod` in
 
 With the Windows project running through Quest Link:
 
-1. Pick up the first wood piece. The backpack should drop once and settle on the ground without a shoulder gesture.
+1. Pick up the first wood piece. The backpack should drop once and settle beside your current headset position without a shoulder gesture. Repeat after physically walking away from the tracking origin, and while crouched. If the floor is temporarily unavailable, move to clear ground: the pending drop should retry automatically.
 2. Place all three pieces in the bonfire. Confirm no lighter reminder appears before the third piece or during the following 30 seconds.
 3. Leave the backpack untouched. After 30 seconds the parrot should appear with a caption explaining how to open the backpack and take the lighter. Existing speech finishes before the reminder appears. The caption lasts 10 seconds and appears only once.
 4. Repeat the sequence and open the backpack before the timeout. The reminder should not appear. Opening while the reminder is visible should dismiss it.

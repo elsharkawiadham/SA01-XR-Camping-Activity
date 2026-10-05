@@ -66,6 +66,12 @@ public static class BackpackInteractionCheck
                 if(preview) preview.enabled=false;
                 Set(q,"<CurrentStage>k__BackingField",CampfireWoodQuest.Stage.CollectWood);
                 Move(q,q.wood[0].position+Vector3.up);
+                // Reproduce room-scale tracking: origin is not beneath the headset.
+                var rig=q.intro.entrance.player;
+                var floor=rig.CameraFloorOffsetObject.transform;
+                rig.transform.position+=Vector3.right*20;
+                floor.position-=Vector3.right*20;
+                Physics.SyncTransforms();
                 Check(q.Interact(q.wood[0].GetComponent<CampfireQuestItem>(),true),"First wood pickup accepted");
                 Check(bag.Dropping,"First wood pickup drops backpack");
                 // No physical grip is held by this scripted test while the bag animates.
@@ -74,6 +80,7 @@ public static class BackpackInteractionCheck
             }
             else if(step==1 && bag.Dropped)
             {
+                Check(Vector3.Distance(bag.transform.position,q.intro.entrance.player.Camera.transform.position)<3,"Backpack lands beside actual headset, not distant XR origin");
                 for(int i=0;i<q.wood.Length;i++)
                 {
                     if(i>0)

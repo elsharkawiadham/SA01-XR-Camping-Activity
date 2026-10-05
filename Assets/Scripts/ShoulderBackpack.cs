@@ -10,6 +10,8 @@ public class ShoulderBackpack : MonoBehaviour
     public bool Dropping {get;private set;}
     Renderer[] visuals; Collider[] colliders;
     bool gripBefore;
+    bool dropRequested;
+    float retryAt;
     void Awake() {
         visuals=GetComponentsInChildren<Renderer>(true); colliders=GetComponentsInChildren<Collider>(true);
         foreach(var r in visuals) r.enabled=false;
@@ -17,6 +19,7 @@ public class ShoulderBackpack : MonoBehaviour
     }
     void Update() {
         if(Dropped || Dropping) return;
+        if(dropRequested && Time.time>=retryAt) { Drop(); return; }
         var head=quest.intro.entrance.player.Camera.transform;
         var shoulder=head.position+Quaternion.Euler(0,head.eulerAngles.y,0)*new Vector3(.22f,-.25f,-.18f);
         bool grip=CampsiteXRInput.Grip(false)>.6f;
@@ -28,13 +31,23 @@ public class ShoulderBackpack : MonoBehaviour
     }
     public bool Drop() {
         if(Dropped || Dropping) return false;
+        dropRequested=true; retryAt=Time.time+.25f;
         var head=quest.intro.entrance.player.Camera.transform;
         var forward=Vector3.ProjectOnPlane(head.forward,Vector3.up).normalized;
-        var target=quest.intro.entrance.player.transform.position+forward*.85f;
-        var hit=Physics.RaycastAll(target+Vector3.up*1.5f,Vector3.down,3,~0,QueryTriggerInteraction.Ignore)
-            .Where(h=>!h.transform.IsChildOf(quest.intro.entrance.player.transform) && !h.transform.IsChildOf(transform) && h.normal.y>.7f).OrderBy(h=>h.distance).FirstOrDefault();
-        if(!hit.collider) return false;
-        StartCoroutine(DropTo(head.position-head.forward*.15f+head.right*.2f-Vector3.up*.3f,hit.point)); return true;
+        if(forward.sqrMagnitude<.01f) forward=Vector3.forward;
+        // Room-scale movement can put the headset far from the XR origin.
+        // Search beneath the actual player, with nearby alternatives for obstacles.
+        foreach(var offset in new[]{forward*.85f,forward*.5f+head.right*.5f,forward*.5f-head.right*.5f,Vector3.zero})
+        {
+            var hit=Physics.RaycastAll(head.position+offset+Vector3.up*.5f,Vector3.down,8,~0,QueryTriggerInteraction.Ignore)
+                .Where(h=>!h.transform.IsChildOf(quest.intro.entrance.player.transform) && !h.transform.IsChildOf(transform)
+                    && !h.collider.GetComponentInParent<CampfireQuestItem>() && h.normal.y>.7f)
+                .OrderBy(h=>h.distance).FirstOrDefault();
+            if(!hit.collider) continue;
+            dropRequested=false;
+            StartCoroutine(DropTo(head.position-head.forward*.15f+head.right*.2f-Vector3.up*.3f,hit.point)); return true;
+        }
+        return false;
     }
     IEnumerator DropTo(Vector3 start,Vector3 floor) {
         Dropping=true; foreach(var r in visuals) r.enabled=true;
