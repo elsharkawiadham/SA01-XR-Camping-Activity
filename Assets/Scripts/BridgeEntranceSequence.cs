@@ -131,7 +131,6 @@ public class BridgeEntranceSequence : MonoBehaviour
             foreach (var light in FindObjectsByType<Light>())
                 if (light.type == LightType.Directional && light.enabled) { sunriseLight = light; break; }
         float endIntensity = Mathf.Max(0.1f, daylightIntensity);
-        if (sunriseLight) sunriseLight.lightmapBakeType = LightmapBakeType.Realtime;
         Color endColor = new Color(1f, 0.95f, 0.84f);
         Quaternion endRotation = sunriseLight ? Quaternion.Euler(32, sunriseLight.transform.eulerAngles.y, 0) : Quaternion.identity;
         Quaternion startRotation = sunriseLight ? Quaternion.Euler(3, sunriseLight.transform.eulerAngles.y, 0) : endRotation;

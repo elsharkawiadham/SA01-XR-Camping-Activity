@@ -6,6 +6,24 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public static class CampsiteSurvivalSetup
 {
+    [MenuItem("Campsite/Configure Runtime Lighting")]
+    public static void ConfigureRuntimeLighting()
+    {
+        EditorSceneManager.OpenScene(CampsiteProject.MainScene);
+        var sequence=Object.FindAnyObjectByType<BridgeEntranceSequence>();
+        var survival=Object.FindAnyObjectByType<CampsiteSurvival>();
+        if(!sequence || !survival) throw new System.Exception("Campsite runtime lighting components are missing");
+        var directional=Object.FindObjectsByType<Light>().Where(l=>l.type==LightType.Directional).ToArray();
+        foreach(var light in directional) light.lightmapBakeType=LightmapBakeType.Realtime;
+        if(!sequence.sunriseLight) sequence.sunriseLight=directional.FirstOrDefault(l=>l.enabled);
+        foreach(var light in survival.lanterns) if(light) light.lightmapBakeType=LightmapBakeType.Realtime;
+        EditorUtility.SetDirty(sequence);
+        foreach(var light in directional) EditorUtility.SetDirty(light);
+        foreach(var light in survival.lanterns) if(light) EditorUtility.SetDirty(light);
+        EditorSceneManager.SaveScene(sequence.gameObject.scene);
+        AssetDatabase.SaveAssets();
+    }
+
     [MenuItem("Campsite/Configure Survival Interactions")]
     public static void Apply()
     {

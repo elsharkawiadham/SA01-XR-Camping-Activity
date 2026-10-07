@@ -94,7 +94,7 @@ public static class CampsiteSurvivalCheck
                 Set(s,"litAt",Time.time-359); Call(s,"Update"); Check(!s.NightStarted,"No sunset before six minutes");
                 Set(s,"litAt",Time.time-360); Call(s,"Update"); Check(s.NightStarted,"Sunset starts at six minutes");
                 Set(s,"sunsetAt",Time.time-s.sunsetDuration-1); Call(s,"Update");
-                Check(RenderSettings.ambientIntensity==0 && RenderSettings.reflectionIntensity==0,"Night has no ambient or sky reflection light");
+                Check(RenderSettings.ambientLight.maxColorComponent>0 && RenderSettings.reflectionIntensity>0,"Night retains dim ambient and sky reflection light");
                 Check(UnityEngine.Object.FindObjectsByType<Light>().Where(l=>l.type==LightType.Directional).All(l=>!l.enabled),"Sun is off at night");
                 Check(q.intro.entrance.parrotVoice.clip==s.nightSpeech,"Night voice plays once at darkness");
                 Set(s,"<Fuel>k__BackingField",0f); step=1;

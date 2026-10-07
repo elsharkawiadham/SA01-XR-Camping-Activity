@@ -24542,6 +24542,7 @@ MonoBehaviour:
   nightSpeech: {fileID: 8300000, guid: d547b82f1b50d49ae867090a36150848, type: 3}
   tentSpeech: {fileID: 8300000, guid: 9b697c18dddfd46348ca3b4d270c1ae9, type: 3}
   cutSound: {fileID: 8300000, guid: e5efcf87e2547469da41f1cd11b0b923, type: 3}
+  nightAmbientRetention: 0.2
   secondsUntilSunset: 360
   sunsetDuration: 40
   maximumFuel: 240
@@ -71624,7 +71625,7 @@ MonoBehaviour:
   approachPromptRadius: 2.3
   sunriseDuration: 12
   daylightIntensity: 1.2
-  sunriseLight: {fileID: 0}
+  sunriseLight: {fileID: 1841823525}
 --- !u!4 &1831637004
 Transform:
   m_ObjectHideFlags: 0
@@ -87156,6 +87157,10 @@ PrefabInstance:
       value: 41
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5119
+      objectReference: {fileID: 0}
+    - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -90.50635
       objectReference: {fileID: 0}
@@ -87165,7 +87170,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.852144
+      value: 17.852
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalRotation.w

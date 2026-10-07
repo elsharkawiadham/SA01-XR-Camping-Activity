@@ -19,6 +19,7 @@ public class CampsiteSurvival : MonoBehaviour
     public int TentHintCount {get;private set;}
     bool tentHintPending,axeTriggerBefore,axeHeldBefore;
     AudioSource chopAudio;
+    [Range(0f,1f)] public float nightAmbientRetention=0.2f;
     public float secondsUntilSunset=360, sunsetDuration=40;
     public float maximumFuel=240, initialFuel=180, fuelPerLog=60;
     public int cutsPerLog=3, maxLooseWood=8;
@@ -45,7 +46,7 @@ public class CampsiteSurvival : MonoBehaviour
     Color ambient, fog;
     SphericalHarmonicsL2 ambientProbe;
     Material sky;
-    float exposure,ambientIntensity,reflection;
+    float exposure,reflection;
     ParrotGuidePresentation guide;
 
     void Awake()
@@ -68,7 +69,7 @@ public class CampsiteSurvival : MonoBehaviour
                     tentMaterials.Add(material);
                 }
             }
-        foreach(var l in lanterns) { l.enabled=false; l.lightmapBakeType=LightmapBakeType.Realtime; }
+        foreach(var l in lanterns) l.enabled=false;
         foreach(var l in lanterns)
         {
             foreach(var r in l.GetComponentInParent<CampfireQuestItem>().GetComponentsInChildren<Renderer>())
@@ -186,7 +187,7 @@ public class CampsiteSurvival : MonoBehaviour
         quest.intro.entrance.WeatherControlsLighting=true;
         lights=FindObjectsByType<Light>(); lightIntensity=new float[lights.Length];
         for(int i=0;i<lights.Length;i++) lightIntensity[i]=lights[i].intensity;
-        ambient=RenderSettings.ambientLight; ambientIntensity=RenderSettings.ambientIntensity;
+        ambient=RenderSettings.ambientLight;
         ambientProbe=RenderSettings.ambientProbe;
         // Baked daylight/probes must not illuminate the campsite after the sun has set.
         foreach(var renderer in FindObjectsByType<Renderer>())
@@ -208,6 +209,7 @@ public class CampsiteSurvival : MonoBehaviour
     void UpdateSunset(float t)
     {
         float fade=Mathf.SmoothStep(0,1,t);
+        float ambientRetention=Mathf.Lerp(1f,nightAmbientRetention,fade);
         for(int i=0;i<lights.Length;i++)
         {
             var l=lights[i]; if(!l || System.Array.IndexOf(lanterns,l)>=0 || System.Array.IndexOf(quest.intro.weather.bonfireLights,l)>=0) continue;
@@ -215,14 +217,14 @@ public class CampsiteSurvival : MonoBehaviour
             if(l.type==LightType.Directional) l.color=Color.Lerp(new Color(1,.95f,.84f),new Color(1,.24f,.06f),fade);
             if(t>=1) l.enabled=false;
         }
-        RenderSettings.ambientLight=Color.Lerp(ambient,Color.black,fade);
-        RenderSettings.ambientIntensity=ambientIntensity*(1-fade);
+        // Keep a small ambient floor so the campsite remains visible after the sun sets.
+        RenderSettings.ambientLight=ambient*ambientRetention;
         var probe=ambientProbe;
-        for(int channel=0;channel<3;channel++) for(int coefficient=0;coefficient<9;coefficient++) probe[channel,coefficient]*=1-fade;
+        for(int channel=0;channel<3;channel++) for(int coefficient=0;coefficient<9;coefficient++) probe[channel,coefficient]*=ambientRetention;
         RenderSettings.ambientProbe=probe;
-        RenderSettings.reflectionIntensity=reflection*(1-fade);
-        RenderSettings.fogColor=Color.Lerp(fog,Color.black,fade);
-        if(sky && sky.HasProperty("_Exposure")) sky.SetFloat("_Exposure",exposure*(1-fade));
+        RenderSettings.reflectionIntensity=reflection*ambientRetention;
+        RenderSettings.fogColor=fog*ambientRetention;
+        if(sky && sky.HasProperty("_Exposure")) sky.SetFloat("_Exposure",exposure*ambientRetention);
     }
     void UpdateFire()
     {
