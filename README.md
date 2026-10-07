@@ -1,4 +1,4 @@
-# Campsite — XR Individual Assignment
+# Campsite XR Individual Assignment
 
 A guided VR campsite experience for **Meta Quest 3 connected to a Windows PC through Quest Link**. Explore the park, cross the bridge, experience a rain shower, and restore the campfire with help from a parrot guide.
 
