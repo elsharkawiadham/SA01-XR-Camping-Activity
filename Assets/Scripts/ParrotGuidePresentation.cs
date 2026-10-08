@@ -10,6 +10,7 @@ public class ParrotGuidePresentation : MonoBehaviour
     public Text caption, speaker;
     public AudioClip firewoodPrompt;
     public AudioClip woodCollectedPrompt;
+    public AudioClip safeNightClip, morningClip;
     public Image progress;
     public Transform welcomeBird,leftWing,rightWing,beak;
     Vector3 home;
@@ -19,6 +20,7 @@ public class ParrotGuidePresentation : MonoBehaviour
     float backpackHintUntil;
     float nightWarningUntil;
     float tentHintUntil;
+    float safeNightUntil, morningGreetingUntil;
     public void ShowTentHint(AudioClip clip)
     {
         tentHintUntil=Time.time+(clip?clip.length:10)+1;
@@ -30,6 +32,18 @@ public class ParrotGuidePresentation : MonoBehaviour
     {
         nightWarningClip=clip;
         nightWarningUntil=Time.time+(clip?clip.length:14f)+2;
+        if(clip) { entrance.parrotVoice.clip=clip; entrance.parrotVoice.loop=false; entrance.parrotVoice.Play(); }
+    }
+    public void ShowSafeNightPrompt(AudioClip clip)
+    {
+        safeNightUntil=Time.time+(clip?clip.length+1f:10f);
+        nightWarningUntil=0; tentHintUntil=0;
+        if(clip) { entrance.parrotVoice.clip=clip; entrance.parrotVoice.loop=false; entrance.parrotVoice.Play(); }
+    }
+    public void ShowMorningGreeting(AudioClip clip)
+    {
+        morningGreetingUntil=Time.time+(clip?clip.length+2f:10f);
+        safeNightUntil=0; nightWarningUntil=0; tentHintUntil=0;
         if(clip) { entrance.parrotVoice.clip=clip; entrance.parrotVoice.loop=false; entrance.parrotVoice.Play(); }
     }
     public void ShowBackpackHint() { backpackHintUntil=Time.time+10f; }
@@ -103,7 +117,21 @@ public class ParrotGuidePresentation : MonoBehaviour
             speaker.text="YOUR GUIDE  /  NIGHTFALL";
             card.gameObject.SetActive(true); card.alpha=1; progress.fillAmount=1;
         }
-        bool showBird=!storm && (tentHint || nightWarning || backpackHint || speaking || Time.time-lastSpeech<1.2f);
+        bool safeNight=!storm && Time.time<safeNightUntil;
+        if(safeNight)
+        {
+            caption.text="Good job! You are ready to sleep safely in the tent.";
+            speaker.text="YOUR GUIDE  /  CAMP SECURE";
+            card.gameObject.SetActive(true); card.alpha=1; progress.fillAmount=1;
+        }
+        bool morningGreeting=!storm && Time.time<morningGreetingUntil;
+        if(morningGreeting)
+        {
+            caption.text="Good morning, sunshine! What do you want to do today?";
+            speaker.text="YOUR GUIDE  /  A NEW DAY";
+            card.gameObject.SetActive(true); card.alpha=1; progress.fillAmount=1;
+        }
+        bool showBird=!storm && (tentHint || nightWarning || safeNight || morningGreeting || backpackHint || speaking || Time.time-lastSpeech<1.2f);
         visibility=Mathf.MoveTowards(visibility,showBird?1:0,Time.deltaTime*1.3f);
         welcomeBird.gameObject.SetActive(visibility>0);
         welcomeBird.localPosition=home+Vector3.right*(1-Mathf.SmoothStep(0,1,visibility))*2.5f+Vector3.up*Mathf.Sin(Time.time*2)*0.015f;

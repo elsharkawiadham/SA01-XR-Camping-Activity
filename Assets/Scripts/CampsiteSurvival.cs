@@ -16,34 +16,42 @@ public class CampsiteSurvival : MonoBehaviour
     public Light[] lanterns;
     public AudioClip nightSpeech;
     public AudioClip tentSpeech,cutSound;
+    public AudioClip sleepAudio;
     public int TentHintCount {get;private set;}
     bool tentHintPending,axeTriggerBefore,axeHeldBefore;
     AudioSource chopAudio;
     [Range(0f,1f)] public float nightAmbientRetention=0.2f;
-    public float secondsUntilSunset=360, sunsetDuration=40;
-    public float maximumFuel=240, initialFuel=180, fuelPerLog=60;
+    public float secondsUntilSunset=60, secondsAfterNightAnnouncement=30, sunsetDuration=30;
+    public float sunriseDuration=8;
+    public float maximumFuel=480, initialFuel=480, fuelPerLog=60;
     public int cutsPerLog=3, maxLooseWood=8;
     public bool TentOpen {get;private set;}
     public bool NightStarted {get;private set;}
+    public bool NightSafe {get;private set;}
     public bool FireLit {get;private set;}
     public float Fuel {get;private set;}
     public bool CanRelight=>everLit && !FireLit && Fuel>0;
     public string AxeInstruction=>$"AXE • {cuts}/{cutsPerLog} CUTS\nSwing at the stump, or press your axe hand's trigger nearby";
-    public string FireStatus=>$"FIRE FUEL  •  {Mathf.CeilToInt(100*Fuel/maximumFuel)}%";
+    public string FireStatus=>FireLit
+        ? $"FIRE FUEL  •  {Mathf.CeilToInt(100*Fuel/maximumFuel)}%"
+        : $"FIRE OUT  •  {Mathf.CeilToInt(100*Fuel/maximumFuel)}%  •  RELIGHT WITH LIGHTER";
     public string Instruction=>!FireLit ? "Add chopped wood, then use the lighter to relight" : NightStarted ? "Chop wood and drop it near the fire to refuel\nSelect a lantern for light • Select the tent to shelter" : "Fire restored • Prepare wood before nightfall\nGrip the axe; chop at the stump • Select the tent to open";
     readonly List<GameObject> looseWood=new List<GameObject>();
     readonly Dictionary<Renderer,Color[]> lanternEmission=new Dictionary<Renderer,Color[]>();
     readonly List<Material> tentMaterials=new List<Material>();
-    bool everLit,nightPromptPlayed;
-    float litAt, sunsetAt, lastCut=-10,lastTentToggle=-10;
+    bool everLit,nightPromptPlayed,sunriseStarted,dayComplete;
+    float litAt, nightAnnouncedAt, sunsetAt, sunriseAt, lastCut=-10,lastTentToggle=-10;
     int cuts;
     bool headInside;
     Vector3 lastHead;
     Light[] lights;
     float[] lightIntensity;
+    Color[] lightColors;
+    bool[] lightWasEnabled;
     float[] fireIntensity,emission,fireVolume;
     Vector3[] flameScale;
     Color ambient, fog;
+    AmbientMode ambientMode;
     SphericalHarmonicsL2 ambientProbe;
     Material sky;
     float exposure,reflection;
@@ -88,6 +96,7 @@ public class CampsiteSurvival : MonoBehaviour
         fireVolume=new float[w.bonfireAudio.Length];
         for(int i=0;i<fireVolume.Length;i++) fireVolume[i]=w.bonfireAudio[i].volume;
         guide=FindAnyObjectByType<ParrotGuidePresentation>();
+        CampsiteWorldController.Attach(this);
     }
     public bool Interact(CampfireQuestItem item)
     {
@@ -125,6 +134,18 @@ public class CampsiteSurvival : MonoBehaviour
         FireLit=Fuel>0;
         UpdateFire();
     }
+    public void OnWolfRetreated()
+    {
+        if(NightSafe) return;
+        NightSafe=true;
+        if(guide) guide.ShowSafeNightPrompt(guide.safeNightClip);
+    }
+    public void BeginSunrise()
+    {
+        if(!NightStarted || !NightSafe || sunriseStarted) return;
+        sunriseStarted=true;
+        sunriseAt=Time.time;
+    }
     public bool AddFuel()
     {
         if(!everLit || Fuel>=maximumFuel) return false;
@@ -135,14 +156,29 @@ public class CampsiteSurvival : MonoBehaviour
     {
         if(tentHintPending && !quest.intro.entrance.parrotVoice.isPlaying && !quest.intro.weather.flyingParrot.gameObject.activeSelf && guide)
         { guide.ShowTentHint(tentSpeech); tentHintPending=false; TentHintCount++; }
-        if(everLit && !NightStarted && Time.time-litAt>=secondsUntilSunset) BeginSunset();
-        if(NightStarted)
+        if(everLit && !NightStarted && !dayComplete)
+        {
+            if(!nightPromptPlayed && Time.time-litAt>=secondsUntilSunset)
+            {
+                if(guide) guide.ShowNightWarning(nightSpeech);
+                nightPromptPlayed=true;
+                nightAnnouncedAt=Time.time;
+            }
+            // Let the full twilight fade finish one minute after the parrot starts its warning.
+            float waitBeforeFade=Mathf.Max(0,secondsAfterNightAnnouncement-sunsetDuration);
+            if(nightPromptPlayed && Time.time-nightAnnouncedAt>=waitBeforeFade) BeginSunset();
+        }
+        if(NightStarted && !sunriseStarted)
         {
             UpdateSunset(Mathf.Clamp01((Time.time-sunsetAt)/sunsetDuration));
-            if(FireLit) { Fuel=Mathf.Max(0,Fuel-Time.deltaTime); if(Fuel<=0) FireLit=false; UpdateFire(); }
-            if(!nightPromptPlayed && Time.time-sunsetAt>=sunsetDuration && !quest.intro.entrance.parrotVoice.isPlaying && !quest.intro.weather.flyingParrot.gameObject.activeSelf && guide)
-            { guide.ShowNightWarning(nightSpeech); nightPromptPlayed=true; }
         }
+        else if(NightStarted && sunriseStarted)
+        {
+            UpdateSunrise(Mathf.Clamp01((Time.time-sunriseAt)/Mathf.Max(.1f,sunriseDuration)));
+        }
+        // Fuel is measured in seconds and burns whenever the campfire is lit,
+        // including daytime, so refueling always has a visible effect.
+        if(FireLit) { Fuel=Mathf.Max(0,Fuel-Time.deltaTime*2f); if(Fuel<=0) FireLit=false; UpdateFire(); }
     }
     void LateUpdate()
     {
@@ -183,11 +219,11 @@ public class CampsiteSurvival : MonoBehaviour
     public void BeginSunset()
     {
         if(NightStarted || !everLit) return;
-        NightStarted=true; sunsetAt=Time.time;
+        NightStarted=true; sunsetAt=Time.time; sunriseStarted=false;
         quest.intro.entrance.WeatherControlsLighting=true;
-        lights=FindObjectsByType<Light>(); lightIntensity=new float[lights.Length];
-        for(int i=0;i<lights.Length;i++) lightIntensity[i]=lights[i].intensity;
-        ambient=RenderSettings.ambientLight;
+        lights=FindObjectsByType<Light>(); lightIntensity=new float[lights.Length]; lightColors=new Color[lights.Length]; lightWasEnabled=new bool[lights.Length];
+        for(int i=0;i<lights.Length;i++) { lightIntensity[i]=lights[i].intensity; lightColors[i]=lights[i].color; lightWasEnabled[i]=lights[i].enabled; }
+        ambient=RenderSettings.ambientLight; ambientMode=RenderSettings.ambientMode;
         ambientProbe=RenderSettings.ambientProbe;
         // Baked daylight/probes must not illuminate the campsite after the sun has set.
         foreach(var renderer in FindObjectsByType<Renderer>())
@@ -225,6 +261,38 @@ public class CampsiteSurvival : MonoBehaviour
         RenderSettings.reflectionIntensity=reflection*ambientRetention;
         RenderSettings.fogColor=fog*ambientRetention;
         if(sky && sky.HasProperty("_Exposure")) sky.SetFloat("_Exposure",exposure*ambientRetention);
+    }
+    void UpdateSunrise(float t)
+    {
+        float fade=Mathf.SmoothStep(0,1,t);
+        float ambientRetention=Mathf.Lerp(nightAmbientRetention,1f,fade);
+        for(int i=0;i<lights.Length;i++)
+        {
+            var light=lights[i];
+            if(!light || System.Array.IndexOf(lanterns,light)>=0 || System.Array.IndexOf(quest.intro.weather.bonfireLights,light)>=0) continue;
+            light.enabled=lightWasEnabled[i];
+            if(lightWasEnabled[i]) light.intensity=lightIntensity[i]*fade;
+            if(light.type==LightType.Directional) light.color=Color.Lerp(new Color(1,.24f,.06f),lightColors[i],fade);
+        }
+        RenderSettings.ambientLight=ambient*ambientRetention;
+        var probe=ambientProbe;
+        for(int channel=0;channel<3;channel++) for(int coefficient=0;coefficient<9;coefficient++) probe[channel,coefficient]*=ambientRetention;
+        RenderSettings.ambientProbe=probe;
+        RenderSettings.reflectionIntensity=reflection*ambientRetention;
+        RenderSettings.fogColor=Color.Lerp(fog*nightAmbientRetention,fog,fade);
+        if(sky && sky.HasProperty("_Exposure")) sky.SetFloat("_Exposure",Mathf.Lerp(exposure*nightAmbientRetention,exposure,fade));
+        if(t>=1f)
+        {
+            for(int i=0;i<lights.Length;i++)
+            {
+                var light=lights[i]; if(!light) continue;
+                if(System.Array.IndexOf(lanterns,light)>=0 || System.Array.IndexOf(quest.intro.weather.bonfireLights,light)>=0) continue;
+                light.enabled=lightWasEnabled[i]; light.intensity=lightIntensity[i]; light.color=lightColors[i];
+            }
+            RenderSettings.ambientMode=ambientMode;
+            quest.intro.entrance.WeatherControlsLighting=false;
+            NightStarted=false; sunriseStarted=false; dayComplete=true;
+        }
     }
     void UpdateFire()
     {

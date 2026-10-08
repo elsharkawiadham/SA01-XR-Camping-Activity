@@ -1077,7 +1077,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1000, y: 230}
+  m_SizeDelta: {x: 1100, y: 270}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &27052659
 MonoBehaviour:
@@ -9891,7 +9891,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -1}
-  m_SizeDelta: {x: 910, y: 112}
+  m_SizeDelta: {x: 1010, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &259022500
 CanvasRenderer:
@@ -24540,13 +24540,16 @@ MonoBehaviour:
   - {fileID: 216886321}
   - {fileID: 1361147365}
   nightSpeech: {fileID: 8300000, guid: d547b82f1b50d49ae867090a36150848, type: 3}
-  tentSpeech: {fileID: 8300000, guid: 9b697c18dddfd46348ca3b4d270c1ae9, type: 3}
+  tentSpeech: {fileID: 8300000, guid: c4221a5fe3a24c28949618d2c4d8a8d1, type: 3}
   cutSound: {fileID: 8300000, guid: e5efcf87e2547469da41f1cd11b0b923, type: 3}
+  sleepAudio: {fileID: 8300000, guid: 6f48dfc8394b42f8a1e71ddb129c920a, type: 3}
   nightAmbientRetention: 0.2
-  secondsUntilSunset: 360
-  sunsetDuration: 40
-  maximumFuel: 240
-  initialFuel: 180
+  secondsUntilSunset: 60
+  secondsAfterNightAnnouncement: 30
+  sunsetDuration: 30
+  sunriseDuration: 8
+  maximumFuel: 480
+  initialFuel: 480
   fuelPerLog: 60
   cutsPerLog: 3
   maxLooseWood: 8
@@ -32748,7 +32751,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1006, y: 236}
+  m_SizeDelta: {x: 1106, y: 276}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &882688044
 MonoBehaviour:
@@ -35841,8 +35844,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.382, y: -1.076}
-  m_SizeDelta: {x: 1000, y: 230}
+  m_AnchoredPosition: {x: 0.116, y: -1.076}
+  m_SizeDelta: {x: 1100, y: 270}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &966008151
 CanvasGroup:
@@ -39496,8 +39499,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.95, y: 0.72}
-  m_SizeDelta: {x: 570, y: 170}
+  m_AnchoredPosition: {x: -0.5077, y: 0.5829}
+  m_SizeDelta: {x: 668.678, y: 314.2914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1055123489
 GameObject:
@@ -47568,8 +47571,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4383097
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -90.50635
+      value: -90.57
       objectReference: {fileID: 0}
     - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -47577,7 +47584,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.852144
+      value: 18.55
       objectReference: {fileID: 0}
     - target: {fileID: 3106776903358238772, guid: 03fa10a0f81cb8e44b5961768bdc69e9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -55628,7 +55635,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.7676, y: 1.175}
+  m_AnchoredPosition: {x: 0.901, y: 0.882}
   m_SizeDelta: {x: 449.8032, y: 285.0844}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1451514391
@@ -72008,6 +72015,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1838287378}
   - component: {fileID: 1838287379}
+  - component: {fileID: 1838287380}
   m_Layer: 0
   m_Name: Third Person Observer
   m_TagString: Untagged
@@ -72081,6 +72089,50 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1838287380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838287377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1838572646 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1660327230943085287, guid: 6e567407390321a4aa9f08099783901b, type: 3}
@@ -85464,6 +85516,8 @@ MonoBehaviour:
   speaker: {fileID: 576502599}
   firewoodPrompt: {fileID: 8300000, guid: daf8bd6ea4c5341fea7695dc899ef062, type: 3}
   woodCollectedPrompt: {fileID: 8300000, guid: 48f6e89c8f8444c3681defbce7ae2c12, type: 3}
+  safeNightClip: {fileID: 0}
+  morningClip: {fileID: 8300000, guid: 2d7b440274fa4977a2035e8c609c120e, type: 3}
   progress: {fileID: 1301223241}
   welcomeBird: {fileID: 563109482}
   leftWing: {fileID: 1192277418}
@@ -87158,19 +87212,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5119
+      value: 1.7792286
+      objectReference: {fileID: 0}
+    - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.725
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -90.50635
+      value: -90.4
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.10047531
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.852
+      value: 16.56
       objectReference: {fileID: 0}
     - target: {fileID: 6675831332924329111, guid: 418f794a1b55d3f45875218582aeb1f5, type: 3}
       propertyPath: m_LocalRotation.w

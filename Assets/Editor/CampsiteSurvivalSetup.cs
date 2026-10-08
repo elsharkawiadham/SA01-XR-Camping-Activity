@@ -36,7 +36,8 @@ public static class CampsiteSurvivalSetup
         var tent=all.First(t=>t.name=="Closed Green Tent");
         s.closedTent=tent.gameObject;
         var open=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Nature Pack - PBA - URP/Prefabs/Camp/Open Green Tent.prefab"),tent.parent);
-        open.transform.localPosition=tent.localPosition; open.transform.localRotation=tent.localRotation; open.transform.localScale=tent.localScale;
+        var openModelScale=open.transform.localScale;
+        open.transform.localPosition=tent.localPosition; open.transform.localRotation=tent.localRotation; open.transform.localScale=Vector3.Scale(tent.localScale,openModelScale);
         s.openTent=open;
         Item(tent.gameObject,q,CampfireQuestItem.Kind.Tent);
         foreach(var mesh in open.GetComponentsInChildren<MeshFilter>())
